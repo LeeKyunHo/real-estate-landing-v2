@@ -602,6 +602,85 @@ img {
   color: var(--color-text-sub);
 }
 
+/* 좌측 소형 썸네일 + 우측 텍스트 요약 카드 (저화질 세로 이미지 대응) */
+.compact-news {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 28px;
+}
+
+.compact-news__thumb-wrap {
+  width: 210px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.compact-news__thumb {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.compact-news__caption {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.compact-news__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.compact-news__intro {
+  margin-bottom: 18px;
+}
+
+.compact-news__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.compact-news__item {
+  padding: 16px 18px;
+  background: var(--color-bg-cool);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.compact-news__press {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary-hover);
+  margin-bottom: 4px;
+}
+
+.compact-news__headline {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-text-main);
+  margin-bottom: 8px;
+}
+
+.compact-news__points {
+  list-style: disc;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+  line-height: 1.55;
+}
+
 /* ==========================================================================
    3. 프리미엄 2열 포토 카드 그리드 (#premium)
    ========================================================================== */
@@ -1393,6 +1472,21 @@ img {
   .premium-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .compact-news {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px;
+    gap: 18px;
+  }
+
+  .compact-news__thumb-wrap {
+    width: 180px;
+  }
+
+  .compact-news__body {
+    width: 100%;
   }
 
   .segment-tabs__label-pc {

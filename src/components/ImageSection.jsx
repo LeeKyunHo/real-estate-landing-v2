@@ -1,6 +1,7 @@
 /* 
   공통 이미지 섹션 컴포넌트 (#location, #complex 등)
-  diling.kr/jeil-a6 1050px 중앙 프레임 & 하이라이트 헤드라인 스타일
+  - 기본: 상단 와이드 이미지 + 하단 설명 카드
+  - compact 레이아웃(newsItems 포함 시): 좌측 소형 썸네일 + 우측 고해상도 텍스트 요약 카드
 */
 
 export default function ImageSection({
@@ -38,28 +39,77 @@ export default function ImageSection({
         </div>
 
         <div className="content-card-list">
-          {items.map((item, index) => (
-            <article className="content-card" key={`${sectionId}-${index}`}>
-              <div className="content-card__image-wrap">
-                <img
-                  src={item.imagePath}
-                  alt={item.title}
-                  className="content-card__image"
-                  loading="lazy"
-                />
-              </div>
+          {items.map((item, index) => {
+            if (item.layout === "compact" && item.newsItems) {
+              return (
+                <article
+                  className="content-card content-card--compact"
+                  key={`${sectionId}-${index}`}
+                >
+                  <div className="compact-news">
+                    <div className="compact-news__thumb-wrap">
+                      <img
+                        src={item.imagePath}
+                        alt={item.title}
+                        className="compact-news__thumb"
+                        loading="lazy"
+                      />
+                      <span className="compact-news__caption">관련 보도 원문</span>
+                    </div>
 
-              <div className="content-card__body">
-                <div className="content-card__title-row">
-                  <h3 className="content-card__title">{item.title}</h3>
-                  {item.highlight && (
-                    <span className="content-card__chip">{item.highlight}</span>
-                  )}
+                    <div className="compact-news__body">
+                      <div className="content-card__title-row">
+                        <h3 className="content-card__title">{item.title}</h3>
+                        {item.highlight && (
+                          <span className="content-card__chip">{item.highlight}</span>
+                        )}
+                      </div>
+                      <p className="content-card__text compact-news__intro">
+                        {item.description}
+                      </p>
+
+                      <div className="compact-news__list">
+                        {item.newsItems.map((news, nIdx) => (
+                          <div className="compact-news__item" key={nIdx}>
+                            <span className="compact-news__press">{news.press}</span>
+                            <h4 className="compact-news__headline">{news.headline}</h4>
+                            <ul className="compact-news__points">
+                              {news.points.map((pt, pIdx) => (
+                                <li key={pIdx}>{pt}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
+
+            return (
+              <article className="content-card" key={`${sectionId}-${index}`}>
+                <div className="content-card__image-wrap">
+                  <img
+                    src={item.imagePath}
+                    alt={item.title}
+                    className="content-card__image"
+                    loading="lazy"
+                  />
                 </div>
-                <p className="content-card__text">{item.description}</p>
-              </div>
-            </article>
-          ))}
+
+                <div className="content-card__body">
+                  <div className="content-card__title-row">
+                    <h3 className="content-card__title">{item.title}</h3>
+                    {item.highlight && (
+                      <span className="content-card__chip">{item.highlight}</span>
+                    )}
+                  </div>
+                  <p className="content-card__text">{item.description}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
