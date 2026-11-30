@@ -26,6 +26,7 @@ export default function ImageSection({
                 src={item.imagePath}
                 alt={item.title}
                 className="content-card__image"
+                loading="lazy"
               />
             </div>
 

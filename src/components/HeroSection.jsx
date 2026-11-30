@@ -32,7 +32,7 @@ export default function Hero() {
         <button
           className="scroll-indicator"
           type="button"
-          onClick={() => scrollToSection("location")}
+          onClick={() => scrollToSection("premium")}
           aria-label="아래로 스크롤"
         >
           ↓

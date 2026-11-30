@@ -6,7 +6,7 @@
 export default function Footer() {
   return (
     <footer className="footer">
-      <p>송암공원 중흥 sk뷰 방문예약 안내 페이지</p>
+      <p>호반써밋 첨단3지구 모델하우스 방문예약 안내 페이지 · 대표문의 1844-0729</p>
     </footer>
   );
 }

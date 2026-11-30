@@ -41,7 +41,7 @@ export default async function handler(req, res) {
     }
 
     const html = `
-      <h2>모델하우스 방문예약 접수</h2>
+      <h2>[호반써밋 첨단3지구] 모델하우스 방문예약 접수</h2>
 
       <p><strong>이름</strong> : ${escapeHtml(name)}</p>
       <p><strong>연락처</strong> : ${escapeHtml(phone)}</p>
@@ -55,7 +55,7 @@ export default async function handler(req, res) {
     const result = await resend.emails.send({
       from: "모델하우스 예약 <onboarding@resend.dev>",
       to: process.env.ADMIN_EMAIL || "yokhwa1250@naver.com",
-      subject: `[방문예약] ${name} / ${visitDate} ${visitTime}`,
+      subject: `[호반써밋 첨단3지구 방문예약] ${name} / ${visitDate} ${visitTime}`,
       html,
     });
 

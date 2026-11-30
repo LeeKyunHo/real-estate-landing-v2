@@ -88,6 +88,7 @@ img {
    섹션별 스크롤 마진 (상단 고정 헤더 가림 현상 완벽 방지)
    ========================================================================== */
 #home,
+#premium,
 #location,
 #complex,
 #floorplan,
@@ -97,6 +98,7 @@ img {
 
 @media (max-width: 768px) {
   #home,
+  #premium,
   #location,
   #complex,
   #floorplan,

@@ -1,14 +1,13 @@
 /* 
-  페이지 전체 구조
+  호반써밋 첨단3지구 랜딩페이지 전체 구조
 
   1. Header
-  2. Hero
-  3. 입지환경
-  4. 단지안내
-  5. 평면안내
-  6. 방문예약
-  7. Footer
-  8. 우측 하단 방문예약 버튼
+  2. Hero (메인 비주얼)
+  3. 프리미엄 & 가격경쟁력
+  4. 입지환경 & 개발호재
+  5. 단지안내 & 청약 포인트
+  6. 모델하우스 방문예약
+  7. Footer & 하단 고정 CTA 바
 */
 
 import "./App.css";
@@ -16,13 +15,15 @@ import EventPopup from "./components/EventPopup";
 import Header from "./components/Header";
 import Hero from "./components/HeroSection";
 import ImageSection from "./components/ImageSection";
-import FloorplanSection from "./components/FloorplanSection";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
-// import FloatingCallButton from "./components/FloatingCallButton";
 import BottomCTA from "./components/BottomCTA";
 
-import { locationContent, complexContent } from "./data/siteContent";
+import {
+  premiumContent,
+  locationContent,
+  complexContent,
+} from "./data/siteContent";
 
 function App() {
   return (
@@ -30,6 +31,13 @@ function App() {
       <EventPopup />
       <Header />
       <Hero />
+
+      <ImageSection
+        sectionId={premiumContent.sectionId}
+        sectionTitle={premiumContent.sectionTitle}
+        sectionDescription={premiumContent.sectionDescription}
+        items={premiumContent.items}
+      />
 
       <ImageSection
         sectionId={locationContent.sectionId}
@@ -45,10 +53,8 @@ function App() {
         items={complexContent.items}
       />
 
-      <FloorplanSection />
       <ContactSection />
       <Footer />
-      {/* <FloatingCallButton /> */}
       <BottomCTA />
     </>
   );
