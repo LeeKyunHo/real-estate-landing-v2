@@ -1,9 +1,10 @@
 /* 
-  메인 비주얼 섹션
-  방문예약 CTA가 가장 먼저 보이도록 구성
+  메인 비주얼 섹션 (diling.kr/jeil-a6 벤치마킹)
+  - 고해상도 조감도 배경 + 상하단 그라데이션 오버레이
+  - 초대형 강조 분양가 헤드라인 + 사선 리본 뱃지 2단 + 헤어라인 서브카피
 */
 
-import { heroContent } from "../data/siteContent";
+import { headerContent, heroContent } from "../data/siteContent";
 import { scrollToSection } from "../utils/scroll";
 
 export default function Hero() {
@@ -16,24 +17,53 @@ export default function Hero() {
       }}
     >
       <div className="hero__overlay">
-        <p className="hero__subtitle">{heroContent.subtitle}</p>
-        <h1 className="hero__title">{heroContent.title}</h1>
-        <p className="hero__description">{heroContent.description}</p>
+        <div className="hero__content">
+          <p className="hero__eyebrow">{heroContent.eyebrow}</p>
 
-        <button
-          className="hero__button"
-          type="button"
-          onClick={() => scrollToSection("reservation")}
-        >
-          {heroContent.buttonText}
-        </button>
+          <h1 className="hero__title">
+            <span className="hero__title-accent">{heroContent.headlineAccent}</span>
+            <span className="hero__title-sub">{heroContent.headlineSub}</span>
+          </h1>
 
-        {/* 아래 섹션으로 이동시키는 스크롤 유도 화살표 */}
+          <div className="hero__ribbons">
+            {heroContent.ribbons.map((text, idx) => (
+              <div
+                key={idx}
+                className={`hero__ribbon ${idx === 1 ? "hero__ribbon--gold" : ""}`}
+              >
+                <span>{text}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="hero__footnote-wrap">
+            <span className="hero__hairline" />
+            <p className="hero__footnote">{heroContent.footnote}</p>
+            <span className="hero__hairline" />
+          </div>
+
+          <div className="hero__actions">
+            <button
+              className="hero__button hero__button--primary"
+              type="button"
+              onClick={() => scrollToSection("reservation")}
+            >
+              {heroContent.buttonText}
+            </button>
+            <a
+              href={headerContent.phoneHref}
+              className="hero__button hero__button--outline"
+            >
+              대표문의 {headerContent.phone}
+            </a>
+          </div>
+        </div>
+
         <button
           className="scroll-indicator"
           type="button"
-          onClick={() => scrollToSection("premium")}
-          aria-label="아래로 스크롤"
+          onClick={() => scrollToSection("overview")}
+          aria-label="사업안내 섹션으로 스크롤"
         >
           ↓
         </button>

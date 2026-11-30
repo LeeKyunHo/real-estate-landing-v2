@@ -1,23 +1,37 @@
 import { useRef, useState } from "react";
 
 /*
-  방문예약 섹션
-  - 명확하고 세련된 상단 레이블 구조로 폰트 겹침 현상 원천 차단
-  - 오늘 이전 날짜 선택 방지 (min)
-  - 중복 제출 방지 (isSubmitting) 및 로딩 인디케이터
-  - 접근성 (htmlFor, aria) 완비
+  방문예약 / 상담신청 섹션 (diling.kr/jeil-a6 벤치마킹)
+  - 쿨그레이 배경 + 화이트 라운드 카드
+  - 오전/오후 30분 단위 시간 선택 버튼 그리드
+  - 개인정보 수집·이용 동의 약관 아코디언 토글
+  - 중복 제출 방지(isSubmitting) 및 완료 모달
 */
+
+const MORNING_TIMES = ["10:00", "10:30", "11:00", "11:30"];
+const AFTERNOON_TIMES = [
+  "12:00",
+  "12:30",
+  "13:00",
+  "13:30",
+  "14:00",
+  "14:30",
+  "15:00",
+  "15:30",
+  "16:00",
+  "16:30",
+  "17:00",
+  "17:30",
+  "18:00",
+];
 
 export default function ContactSection() {
   function validatePhone(phone) {
-    const regex = /^010-\d{4}-\d{4}$/;
-    return regex.test(phone);
+    return /^010-\d{4}-\d{4}$/.test(phone);
   }
 
-  /* 오늘 날짜 (YYYY-MM-DD) */
   const todayString = new Date().toISOString().split("T")[0];
 
-  /* 폼 데이터 상태 */
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -27,37 +41,11 @@ export default function ContactSection() {
     agree: false,
   });
 
-  /* 제출 진행 상태 (중복 클릭 방지) */
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  /* 예약 완료 모달 열림 상태 */
   const [isCompleteOpen, setIsCompleteOpen] = useState(false);
-
-  /* 날짜 input 제어용 ref */
   const dateInputRef = useRef(null);
 
-  /* 방문 가능 시간 옵션 */
-  const timeOptions = [
-    "10:00",
-    "10:30",
-    "11:00",
-    "11:30",
-    "12:00",
-    "12:30",
-    "13:00",
-    "13:30",
-    "14:00",
-    "14:30",
-    "15:00",
-    "15:30",
-    "16:00",
-    "16:30",
-    "17:00",
-    "17:30",
-    "18:00",
-  ];
-
-  /* 입력값 변경 처리 */
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     let newValue = value;
@@ -79,14 +67,29 @@ export default function ContactSection() {
     }));
   };
 
-  /* 폼 제출 처리 */
+  const handleTimeSelect = (time) => {
+    setFormData((prev) => ({
+      ...prev,
+      visitTime: prev.visitTime === time ? "" : time,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (isSubmitting) return;
 
     if (!validatePhone(formData.phone)) {
       alert("전화번호 형식이 올바르지 않습니다. (예: 010-1234-5678)");
+      return;
+    }
+
+    if (!formData.visitDate) {
+      alert("방문 예정일을 선택해주세요.");
+      return;
+    }
+
+    if (!formData.visitTime) {
+      alert("방문 예정시간을 선택해주세요.");
       return;
     }
 
@@ -100,9 +103,7 @@ export default function ContactSection() {
     try {
       const res = await fetch("/api/reservation", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
@@ -121,7 +122,6 @@ export default function ContactSection() {
     }
   };
 
-  /* 완료 모달 닫기 */
   const handleCloseModal = () => {
     setIsCompleteOpen(false);
     setFormData({
@@ -136,26 +136,26 @@ export default function ContactSection() {
 
   return (
     <>
-      <section id="reservation" className="reservation-section">
-        <div className="reservation-section__inner">
-          <p className="reservation-section__small-text">방문예약 / 상담신청</p>
-          <h2 className="reservation-section__title">모델하우스 방문예약</h2>
-          <p className="reservation-section__subtitle">
-            방문을 원하시는 고객님께서는 아래 정보를 남겨주세요.
-            <br />
-            예약 접수 후 담당자가 순차적으로 연락드립니다.
-          </p>
-
-          {/* 연락 가능 시간 안내 */}
-          <div className="reservation-section__contact-badge">
-            모델하우스 방문가능 시간 : <strong>매일 10:00 ~ 18:00</strong>
+      <section id="reservation" className="contact-section">
+        <div className="contact-section__inner">
+          <div className="section-heading">
+            <p className="section-heading__eng">CONTACT</p>
+            <h2 className="section-heading__title">상담신청 · 방문예약</h2>
+            <span className="section-heading__divider section-heading__divider--gold" />
+            <p className="section-heading__desc">
+              방문예약을 남겨주시면 담당자가 순차적으로 안내 연락을 드립니다.
+            </p>
           </div>
 
-          <form className="reservation-form" onSubmit={handleSubmit}>
-            {/* 성함 입력 */}
+          <div className="contact-badge">
+            모델하우스 운영시간 : <strong>매일 10:00 ~ 18:00</strong>
+          </div>
+
+          <form className="contact-card" onSubmit={handleSubmit}>
+            {/* 성함 */}
             <div className="form-group">
               <label htmlFor="res-name" className="form-label">
-                성함 <span className="form-label__required">*</span>
+                이름 <span className="form-label__required">*</span>
               </label>
               <input
                 id="res-name"
@@ -169,7 +169,7 @@ export default function ContactSection() {
               />
             </div>
 
-            {/* 연락처 입력 */}
+            {/* 연락처 */}
             <div className="form-group">
               <label htmlFor="res-phone" className="form-label">
                 연락처 <span className="form-label__required">*</span>
@@ -187,48 +187,65 @@ export default function ContactSection() {
               />
             </div>
 
-            {/* 방문 희망일: 가짜 텍스트 제거 및 깔끔한 레이블 구조 */}
+            {/* 방문 예정일 */}
             <div className="form-group">
               <label htmlFor="res-date" className="form-label">
-                방문 희망일 <span className="form-label__required">*</span>
+                방문예정일 <span className="form-label__required">*</span>
               </label>
-              <div className="reservation-form__date-wrap">
-                <input
-                  id="res-date"
-                  ref={dateInputRef}
-                  type="date"
-                  name="visitDate"
-                  required
-                  min={todayString}
-                  value={formData.visitDate}
-                  onChange={handleChange}
-                  className="reservation-form__date-input"
-                />
+              <input
+                id="res-date"
+                ref={dateInputRef}
+                type="date"
+                name="visitDate"
+                required
+                min={todayString}
+                value={formData.visitDate}
+                onChange={handleChange}
+                className="contact-card__date-input"
+              />
+            </div>
+
+            {/* 방문 예정시간 버튼 그리드 */}
+            <div className="form-group">
+              <span className="form-label">
+                방문예정시간 <span className="form-label__required">*</span>
+                {formData.visitTime && (
+                  <strong className="form-label__selected">{formData.visitTime} 선택됨</strong>
+                )}
+              </span>
+
+              <div className="time-grid-box">
+                <p className="time-grid-box__group-label">오전</p>
+                <div className="time-grid">
+                  {MORNING_TIMES.map((time) => (
+                    <button
+                      key={time}
+                      type="button"
+                      className={`time-pill ${formData.visitTime === time ? "time-pill--active" : ""}`}
+                      onClick={() => handleTimeSelect(time)}
+                    >
+                      {time}
+                    </button>
+                  ))}
+                </div>
+
+                <p className="time-grid-box__group-label">오후</p>
+                <div className="time-grid">
+                  {AFTERNOON_TIMES.map((time) => (
+                    <button
+                      key={time}
+                      type="button"
+                      className={`time-pill ${formData.visitTime === time ? "time-pill--active" : ""}`}
+                      onClick={() => handleTimeSelect(time)}
+                    >
+                      {time}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* 방문 희망시간 */}
-            <div className="form-group">
-              <label htmlFor="res-time" className="form-label">
-                방문 희망시간 <span className="form-label__required">*</span>
-              </label>
-              <select
-                id="res-time"
-                name="visitTime"
-                required
-                value={formData.visitTime}
-                onChange={handleChange}
-              >
-                <option value="">방문 시간을 선택해주세요</option>
-                {timeOptions.map((time) => (
-                  <option key={time} value={time}>
-                    {time}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* 선택 입력: 문의사항 */}
+            {/* 문의사항 */}
             <div className="form-group">
               <label htmlFor="res-message" className="form-label">
                 문의사항 <span className="form-label__optional">(선택)</span>
@@ -236,30 +253,57 @@ export default function ContactSection() {
               <textarea
                 id="res-message"
                 name="message"
-                placeholder="궁금하신 점이나 요청사항을 적어주세요."
-                rows="4"
+                placeholder="관심 타입(84㎡ / 117㎡ / 135㎡)이나 궁금하신 점을 적어주세요."
+                rows="3"
                 value={formData.message}
                 onChange={handleChange}
               />
             </div>
 
-            {/* 개인정보 수집 및 이용 동의 */}
-            <label className="reservation-form__agree" htmlFor="res-agree">
-              <input
-                id="res-agree"
-                type="checkbox"
-                name="agree"
-                required
-                checked={formData.agree}
-                onChange={handleChange}
-              />
-              <span>개인정보 수집 및 이용에 동의합니다.</span>
-            </label>
+            {/* 개인정보 동의 + 내용보기 아코디언 */}
+            <div className="privacy-box">
+              <div className="privacy-box__row">
+                <label className="privacy-box__agree" htmlFor="res-agree">
+                  <input
+                    id="res-agree"
+                    type="checkbox"
+                    name="agree"
+                    required
+                    checked={formData.agree}
+                    onChange={handleChange}
+                  />
+                  <span>개인정보 수집·이용에 동의합니다.</span>
+                </label>
+
+                <button
+                  type="button"
+                  className="privacy-box__toggle"
+                  onClick={() => setIsPrivacyOpen((prev) => !prev)}
+                  aria-expanded={isPrivacyOpen}
+                >
+                  {isPrivacyOpen ? "닫기 ▲" : "내용보기 ▼"}
+                </button>
+              </div>
+
+              {isPrivacyOpen && (
+                <div className="privacy-box__detail">
+                  <p>
+                    <strong>1. 수집 항목:</strong> 성함, 연락처, 방문 희망일시, 문의사항
+                  </p>
+                  <p>
+                    <strong>2. 수집 목적:</strong> 호반써밋 첨단3지구 모델하우스 방문예약 접수 및 분양 상담 안내
+                  </p>
+                  <p>
+                    <strong>3. 보유 기간:</strong> 상담 및 분양 안내 완료 후 지체 없이 파기 (관계 법령에 따름)
+                  </p>
+                </div>
+              )}
+            </div>
 
             {/* 제출 버튼 */}
             <button
               type="submit"
-              className="reservation-form__submit"
+              className="contact-card__submit"
               disabled={isSubmitting}
             >
               {isSubmitting ? (
@@ -268,13 +312,12 @@ export default function ContactSection() {
                   접수 처리 중...
                 </span>
               ) : (
-                "방문 예약 신청하기"
+                "상담 신청하기"
               )}
             </button>
           </form>
 
-          {/* 운영 안내 문구 */}
-          <p className="reservation-section__notice">
+          <p className="contact-section__notice">
             모델하우스 방문 시 담당자 <strong>박정은</strong> 을(를) 반드시 확인해 주세요.
           </p>
         </div>
@@ -282,7 +325,12 @@ export default function ContactSection() {
 
       {/* 예약 완료 모달 */}
       {isCompleteOpen && (
-        <div className="reservation-modal" onClick={handleCloseModal} role="dialog" aria-modal="true">
+        <div
+          className="reservation-modal"
+          onClick={handleCloseModal}
+          role="dialog"
+          aria-modal="true"
+        >
           <div
             className="reservation-modal__content"
             onClick={(e) => e.stopPropagation()}
