@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useSite } from "../projects/SiteContext";
 
 /*
   방문예약 / 상담신청 섹션 (diling.kr/jeil-a6 벤치마킹)
@@ -26,6 +27,8 @@ const AFTERNOON_TIMES = [
 ];
 
 export default function ContactSection() {
+  const { id: projectId, name: projectName, contact, reservation } = useSite();
+
   function validatePhone(phone) {
     return /^010-\d{4}-\d{4}$/.test(phone);
   }
@@ -104,7 +107,7 @@ export default function ContactSection() {
       const res = await fetch("/api/reservation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, project: projectId }),
       });
 
       const data = await res.json();
@@ -147,9 +150,11 @@ export default function ContactSection() {
             </p>
           </div>
 
-          <div className="contact-badge">
-            모델하우스 운영시간 : <strong>매일 10:00 ~ 18:00</strong>
-          </div>
+          {reservation.hours && (
+            <div className="contact-badge">
+              모델하우스 운영시간 : <strong>{reservation.hours}</strong>
+            </div>
+          )}
 
           <form className="contact-card" onSubmit={handleSubmit}>
             {/* 성함 */}
@@ -253,7 +258,7 @@ export default function ContactSection() {
               <textarea
                 id="res-message"
                 name="message"
-                placeholder="관심 타입(84㎡ / 117㎡ / 135㎡)이나 궁금하신 점을 적어주세요."
+                placeholder={reservation.messagePlaceholder}
                 rows="3"
                 value={formData.message}
                 onChange={handleChange}
@@ -291,7 +296,7 @@ export default function ContactSection() {
                     <strong>1. 수집 항목:</strong> 성함, 연락처, 방문 희망일시, 문의사항
                   </p>
                   <p>
-                    <strong>2. 수집 목적:</strong> 호반써밋 첨단3지구 모델하우스 방문예약 접수 및 분양 상담 안내
+                    <strong>2. 수집 목적:</strong> {projectName} 모델하우스 방문예약 접수 및 분양 상담 안내
                   </p>
                   <p>
                     <strong>3. 보유 기간:</strong> 상담 및 분양 안내 완료 후 지체 없이 파기 (관계 법령에 따름)
@@ -318,7 +323,7 @@ export default function ContactSection() {
           </form>
 
           <p className="contact-section__notice">
-            모델하우스 방문 시 담당자 <strong>박정은</strong> 을(를) 반드시 확인해 주세요.
+            모델하우스 방문 시 담당자 <strong>{contact.manager}</strong> 을(를) 반드시 확인해 주세요.
           </p>
         </div>
       </section>
@@ -359,7 +364,7 @@ export default function ContactSection() {
             <p className="reservation-modal__description">
               접수 내용을 확인한 뒤 순차적으로 안내 연락을 드립니다.
               <br />
-              모델하우스 방문 시 담당자 <strong>박정은</strong> 을(를) 반드시 확인해 주세요.
+              모델하우스 방문 시 담당자 <strong>{contact.manager}</strong> 을(를) 반드시 확인해 주세요.
             </p>
 
             <button

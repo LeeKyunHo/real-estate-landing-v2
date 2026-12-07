@@ -12,12 +12,12 @@ export default function ImageSection({
   headlineHighlight,
   sectionDescription,
   items,
-  isAltBg = false,
+  altBg = false,
 }) {
   return (
     <section
       id={sectionId}
-      className={`landing-section ${isAltBg ? "landing-section--alt" : ""}`}
+      className={`landing-section ${altBg ? "landing-section--alt" : ""}`}
     >
       <div className="landing-frame">
         <div className="section-heading">
@@ -89,14 +89,16 @@ export default function ImageSection({
 
             return (
               <article className="content-card" key={`${sectionId}-${index}`}>
-                <div className="content-card__image-wrap">
-                  <img
-                    src={item.imagePath}
-                    alt={item.title}
-                    className="content-card__image"
-                    loading="lazy"
-                  />
-                </div>
+                {item.imagePath && (
+                  <div className="content-card__image-wrap">
+                    <img
+                      src={item.imagePath}
+                      alt={item.title}
+                      className="content-card__image"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
 
                 <div className="content-card__body">
                   <div className="content-card__title-row">
@@ -106,6 +108,7 @@ export default function ImageSection({
                     )}
                   </div>
                   <p className="content-card__text">{item.description}</p>
+                  {item.note && <p className="content-card__note">※ {item.note}</p>}
                 </div>
               </article>
             );

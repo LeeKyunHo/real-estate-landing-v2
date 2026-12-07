@@ -4,10 +4,11 @@
   - 모바일 (<=768px): 뷰포트 최하단 고정 3분할 액션 바
 */
 
-import { headerContent } from "../data/siteContent";
+import { useSite } from "../projects/SiteContext";
 import { scrollToSection } from "../utils/scroll";
 
 export default function BottomCTA() {
+  const { contact } = useSite();
   const handleReserveClick = (e) => {
     e.preventDefault();
     scrollToSection("reservation");
@@ -18,16 +19,16 @@ export default function BottomCTA() {
       {/* PC 우측 하단 원형 플로팅 버튼 */}
       <aside className="cta-floating" aria-label="빠른 상담 메뉴">
         <a
-          href={headerContent.phoneHref}
+          href={contact.phoneHref}
           className="cta-floating__circle cta-floating__circle--dark"
-          aria-label={`전화 문의 ${headerContent.phone}`}
+          aria-label={`전화 문의 ${contact.phone}`}
         >
           <span className="cta-floating__icon">📞</span>
           <span className="cta-floating__label">전화 문의</span>
         </a>
 
         <a
-          href={headerContent.kakaoHref}
+          href={contact.kakaoHref}
           target="_blank"
           rel="noopener noreferrer"
           className="cta-floating__circle cta-floating__circle--kakao"
@@ -52,15 +53,15 @@ export default function BottomCTA() {
       <aside className="bottom-cta" aria-label="모바일 빠른 문의 및 예약">
         <div className="bottom-cta__inner">
           <a
-            href={headerContent.phoneHref}
+            href={contact.phoneHref}
             className="cta-btn call"
-            aria-label={`전화상담 ${headerContent.phone}`}
+            aria-label={`전화상담 ${contact.phone}`}
           >
-            {headerContent.phone}
+            {contact.phone}
           </a>
 
           <a
-            href={headerContent.kakaoHref}
+            href={contact.kakaoHref}
             target="_blank"
             rel="noopener noreferrer"
             className="cta-btn kakao"

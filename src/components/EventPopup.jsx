@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useSite } from "../projects/SiteContext";
 
 export default function EventPopup() {
+  const { id, contact, popup } = useSite();
   const [isOpen, setIsOpen] = useState(() => {
     try {
-      const lastSeen = Number(localStorage.getItem("eventPopupSeen"));
+      const lastSeen = Number(localStorage.getItem(`eventPopupSeen:${id}`));
       const now = Date.now();
       const oneDay = 24 * 60 * 60 * 1000;
       return !lastSeen || now - lastSeen > oneDay;
@@ -18,27 +20,27 @@ export default function EventPopup() {
 
   const hideToday = () => {
     try {
-      localStorage.setItem("eventPopupSeen", Date.now().toString());
+      localStorage.setItem(`eventPopupSeen:${id}`, Date.now().toString());
     } catch {
       // ignore
     }
     setIsOpen(false);
   };
 
-  if (!isOpen) return null;
+  if (!popup || !isOpen) return null;
 
   return (
     <div className="popup-overlay" role="dialog" aria-modal="true">
       <div className="popup">
-        <h2>🎁 방문예약 이벤트</h2>
+        <h2>{popup.title}</h2>
         <p>
           카카오톡 상담 시<br />
-          <strong>&ldquo;팝업 보고 왔어요&rdquo;</strong>라고 남겨주시면<br />
-          스타벅스 커피 쿠폰을 드립니다.
+          <strong>&ldquo;{popup.keyword}&rdquo;</strong>라고 남겨주시면<br />
+          {popup.reward}
         </p>
 
         <a
-          href="https://open.kakao.com/o/sRidBVqi"
+          href={contact.kakaoHref}
           target="_blank"
           rel="noopener noreferrer"
           className="popup-btn"

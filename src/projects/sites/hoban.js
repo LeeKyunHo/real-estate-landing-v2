@@ -1,25 +1,11 @@
+import { defaultContact } from "../common.js";
+
 /* 
   호반써밋 첨단3지구 랜딩페이지 콘텐츠 데이터
   diling.kr/jeil-a6 벤치마킹 구조에 맞춘 섹션별 데이터 구성
 */
 
-export const siteMenu = [
-  { label: "사업안내", targetId: "overview" },
-  { label: "입지환경", targetId: "location" },
-  { label: "프리미엄", targetId: "premium" },
-  { label: "단지·청약", targetId: "complex" },
-  { label: "타입안내", targetId: "floor_plan" },
-];
-
-export const headerContent = {
-  logoText: "호반써밋 첨단3지구",
-  logoSub: "A7BL · A8BL",
-  phone: "1844-0729",
-  phoneHref: "tel:18440729",
-  kakaoHref: "https://open.kakao.com/o/sRidBVqi",
-};
-
-export const heroContent = {
+const heroContent = {
   eyebrow: "첨단3지구 호반써밋 A7BL · A8BL",
   headlineAccent: "평당 1,500만 원대",
   headlineSub: "광주 마지막 분양가 상한제 아파트",
@@ -29,16 +15,16 @@ export const heroContent = {
   ],
   footnote: "（7BL 356세대 · 8BL 449세대 총 805세대 선착순 방문예약）",
   buttonText: "방문예약 상담신청",
-  imagePath: "/images/hero/hero-main.jpg",
+  imagePath: "/images/hoban/hero/hero-main.jpg",
 };
 
 /* 1. 사업안내 (#overview) */
-export const overviewContent = {
+const overviewContent = {
   sectionId: "overview",
   engTitle: "BUSINESS OVERVIEW",
   sectionTitle: "사업안내",
   headline: "국가 AI 집적단지와 함께 완성되는\n총 805세대 호반써밋 대단지",
-  imagePath: "/images/location/facility-map.jpg",
+  imagePath: "/images/hoban/location/facility-map.jpg",
   imageAlt: "호반써밋 첨단3지구 주요시설 현황 및 조감도",
   specs: [
     { label: "단지명", value: "호반써밋 첨단3지구 (A7BL · A8BL)" },
@@ -51,7 +37,7 @@ export const overviewContent = {
 };
 
 /* 2. 입지환경 (#location) */
-export const locationContent = {
+const locationContent = {
   sectionId: "location",
   engTitle: "LOCATION & VISION",
   sectionTitle: "입지환경",
@@ -65,21 +51,21 @@ export const locationContent = {
       highlight: "마지막 분양가 상한제",
       description:
         "7BL(84㎡) · 8BL(117·135㎡) 핵심 입지와 주변 산업·교육·생활 인프라를 한눈에 확인하세요.",
-      imagePath: "/images/location/location-brochure.jpg",
+      imagePath: "/images/hoban/location/location-brochure.jpg",
     },
     {
       title: "위성 입지 & 광역 접근성",
       highlight: "상무~첨단산단 직결",
       description:
         "상무지구~첨단산단 도로 개설 및 지하철 2호선(예정)으로 더욱 빨라지는 쾌속 교통망을 누립니다.",
-      imagePath: "/images/location/satellite-map.jpg",
+      imagePath: "/images/hoban/location/satellite-map.jpg",
     },
     {
       title: "사통팔달 교통 여건",
       highlight: "호남고속도로·빛고을대로",
       description:
         "광주 도심과 인근 산업단지를 빠르게 잇는 핵심 광역 교통축에 자리하고 있습니다.",
-      imagePath: "/images/location/traffic-plan.jpg",
+      imagePath: "/images/hoban/location/traffic-plan.jpg",
     },
     {
       title: "삼성전자·앰코 3조 2,400억 투자 수혜",
@@ -87,7 +73,7 @@ export const locationContent = {
       layout: "compact",
       description:
         "대기업 및 글로벌 반도체·공조 산업 대규모 투자로 첨단3지구 일대의 탄탄한 직주근접 배후 수요가 기대됩니다.",
-      imagePath: "/images/location/samsung-amkor-news.jpg",
+      imagePath: "/images/hoban/location/samsung-amkor-news.jpg",
       newsItems: [
         {
           press: "국민일보 · 2026.09.21",
@@ -113,7 +99,7 @@ export const locationContent = {
 };
 
 /* 3. 프리미엄 (#premium) - 2열 포토 카드 그리드 */
-export const premiumContent = {
+const premiumContent = {
   sectionId: "premium",
   engTitle: "PREMIUM 6",
   sectionTitle: "프리미엄",
@@ -124,48 +110,48 @@ export const premiumContent = {
       title: "광주 신축 대비 평당 1,500만 원대",
       emphasis: "평당 1,500만 원대 합리적 분양가",
       description: "광주 주요 신축(1,714~2,800만 원대) 대비 부담을 낮춘 분양가 상한제 단지입니다.",
-      imagePath: "/images/premium/price-compare.jpg",
+      imagePath: "/images/hoban/premium/price-compare.jpg",
     },
     {
       badge: "VALUE",
       title: "분양가 상한제 공공택지 프리미엄",
       emphasis: "검증된 시세차익 기대감",
       description: "공공택지 분양가 상한제와 1군 브랜드가 만나 높은 희소가치를 자랑합니다.",
-      imagePath: "/images/premium/godeok-chart.jpg",
+      imagePath: "/images/hoban/premium/godeok-chart.jpg",
     },
     {
       badge: "SPECIAL 3",
       title: "호반써밋만의 특별한 세 가지",
       emphasis: "분상제 · 브랜드 · 산단특공",
       description: "첨단3지구 내 첫 호반써밋 공급과 산업단지 특별공급 혜택을 모두 누리세요.",
-      imagePath: "/images/premium/special-3.jpg",
+      imagePath: "/images/hoban/premium/special-3.jpg",
     },
     {
       badge: "SMART CITY",
       title: "스마트 신도시 프리미엄 8",
       emphasis: "직주근접 · 학세권 · 에코 인프라",
       description: "초·중·고 예정 학세권과 중심상업지구, 쾌적한 공원 인프라를 도보로 누립니다.",
-      imagePath: "/images/premium/premium-8.jpg",
+      imagePath: "/images/hoban/premium/premium-8.jpg",
     },
     {
       badge: "INFRA",
       title: "AI 영재고(665억) & 심뇌혈관센터(769억)",
       emphasis: "국책 교육·의료 인프라 집중",
       description: "GIST 부설 AI 영재고와 국립심뇌혈관센터 조성으로 미래 가치가 높아집니다.",
-      imagePath: "/images/location/ai-school-medical.jpg",
+      imagePath: "/images/hoban/location/ai-school-medical.jpg",
     },
     {
       badge: "AI HUB",
       title: "6,200억 규모 국가 AI 집적단지",
       emphasis: "대한민국 AI 중심도시 성장",
       description: "국가 AI 데이터센터와 연구개발 인프라가 모이는 첨단 산업 벨트의 중심입니다.",
-      imagePath: "/images/location/ai-cluster-news.jpg",
+      imagePath: "/images/hoban/location/ai-cluster-news.jpg",
     },
   ],
 };
 
 /* 4. 단지·청약안내 (#complex) */
-export const complexContent = {
+const complexContent = {
   sectionId: "complex",
   engTitle: "COMPLEX & SUBSCRIPTION",
   sectionTitle: "단지·청약안내",
@@ -176,31 +162,31 @@ export const complexContent = {
       title: "호반건설 · 호반써밋 브랜드",
       description:
         "시공능력평가 TOP10, 주택도시보증공사 AAA등급, 브랜드평가 TOP6의 신뢰할 수 있는 주거 브랜드입니다.",
-      imagePath: "/images/complex/brand-hoban.jpg",
+      imagePath: "/images/hoban/complex/brand-hoban.jpg",
     },
     {
       title: "산업단지 특별공급 핵심 포인트",
       description:
         "청약통장 불필요, 소득 기준 심사 없음, 대상자 확인서로 신청 가능한 광주 최초 산단 특공 기회입니다.",
-      imagePath: "/images/complex/special-supply.jpg",
+      imagePath: "/images/hoban/complex/special-supply.jpg",
     },
     {
       title: "1순위 청약 체크포인트",
       description:
         "만 19세 이상 전국 청약 가능 여부와 세대주·청약통장 요건을 간편하게 확인하실 수 있습니다.",
-      imagePath: "/images/complex/subscription-check.jpg",
+      imagePath: "/images/hoban/complex/subscription-check.jpg",
     },
     {
       title: "청약 주요 특징 요약",
       description:
         "연구개발특구 전국청약 및 7BL·8BL 동시청약이 가능하며, 자세한 상담은 1844-0729로 문의해 주세요.",
-      imagePath: "/images/complex/subscription-features.jpg",
+      imagePath: "/images/hoban/complex/subscription-features.jpg",
     },
   ],
 };
 
 /* 5. 타입·블록안내 (#floor_plan) - 세그먼트 탭 바 */
-export const blockTabContent = {
+const blockTabContent = {
   sectionId: "floor_plan",
   engTitle: "UNIT & BLOCK PLAN",
   sectionTitle: "타입·블록안내",
@@ -217,7 +203,7 @@ export const blockTabContent = {
         { title: "전용 / 공급", value: "84.92㎡ (25.69평) / 115.61㎡ (34.97평)" },
         { title: "단지 규모", value: "5개동 · 주차 535대 (세대당 1.50대)" },
       ],
-      imagePath: "/images/complex/block7-overview.jpg",
+      imagePath: "/images/hoban/complex/block7-overview.jpg",
       imageAlt: "호반써밋 첨단3지구 7BL 사업개요 및 84타입 안내",
     },
     {
@@ -231,8 +217,59 @@ export const blockTabContent = {
         { title: "전용 / 공급", value: "117.95~135.94㎡ / 146.44~168.38㎡" },
         { title: "단지 규모", value: "6개동 · 주차 735대 (세대당 1.64대)" },
       ],
-      imagePath: "/images/complex/block8-overview.jpg",
+      imagePath: "/images/hoban/complex/block8-overview.jpg",
       imageAlt: "호반써밋 첨단3지구 8BL 사업개요 및 117·135타입 안내",
     },
   ],
 };
+
+const hoban = {
+  id: "hoban",
+  status: "open",
+  name: "호반써밋 첨단3지구",
+
+  meta: {
+    title: "호반써밋 첨단3지구 | 모델하우스 방문예약",
+    description:
+      "광주 호반써밋 첨단3지구 모델하우스 방문예약 · 평당 1,500만 원대 분양가 상한제 · 7BL/8BL 805세대 안내",
+    image: "/images/hoban/hero/hero-main.jpg",
+  },
+
+  card: {
+    location: "광주 첨단3지구 A7BL · A8BL",
+    highlight: "평당 1,500만 원대",
+    note: "분양가 상한제 적용",
+    facts: ["805세대", "전용 84~135㎡"],
+    imagePath: "/images/hoban/hero/hero-main.jpg",
+  },
+
+  contact: defaultContact,
+  header: { logoText: "호반써밋 첨단3지구", logoSub: "A7BL · A8BL" },
+  hero: heroContent,
+
+  sections: [
+    { type: "overview", menuLabel: "사업안내", ...overviewContent },
+    { type: "images", menuLabel: "입지환경", ...locationContent },
+    { type: "cards", menuLabel: "프리미엄", altBg: true, ...premiumContent },
+    { type: "images", menuLabel: "단지·청약", altBg: true, ...complexContent },
+    { type: "tabs", menuLabel: "타입안내", ...blockTabContent },
+  ],
+
+  popup: {
+    title: "🎁 방문예약 이벤트",
+    keyword: "팝업 보고 왔어요",
+    reward: "스타벅스 커피 쿠폰을 드립니다.",
+  },
+
+  reservation: {
+    hours: "매일 10:00 ~ 18:00",
+    messagePlaceholder: "관심 타입(84㎡ / 117㎡ / 135㎡)이나 궁금하신 점을 적어주세요.",
+  },
+
+  footer: {
+    copyright: "© 2026 호반써밋 첨단3지구 A7BL · A8BL. All rights reserved.",
+    notices: ["본 사이트의 CG 및 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다."],
+  },
+};
+
+export default hoban;

@@ -6,10 +6,14 @@
 */
 
 import { useEffect, useState } from "react";
-import { headerContent, siteMenu } from "../data/siteContent";
+import { useSite } from "../projects/SiteContext";
 import { scrollToSection } from "../utils/scroll";
 
 export default function Header() {
+  const { header, contact, sections } = useSite();
+  const siteMenu = sections
+    .filter((section) => section.menuLabel)
+    .map((section) => ({ label: section.menuLabel, targetId: section.sectionId }));
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -36,8 +40,8 @@ export default function Header() {
           type="button"
           aria-label="홈으로 이동"
         >
-          <span className="header__logo-main">{headerContent.logoText}</span>
-          <span className="header__logo-sub">{headerContent.logoSub}</span>
+          <span className="header__logo-main">{header.logoText}</span>
+          {header.logoSub && <span className="header__logo-sub">{header.logoSub}</span>}
         </button>
 
         {/* 데스크톱 네비게이션 */}
@@ -53,6 +57,10 @@ export default function Header() {
             </button>
           ))}
 
+          <a href="/" className="header__nav-button">
+            다른 현장
+          </a>
+
           <button
             type="button"
             className="header__pill header__pill--primary"
@@ -62,22 +70,22 @@ export default function Header() {
           </button>
 
           <a
-            href={headerContent.phoneHref}
+            href={contact.phoneHref}
             className="header__pill header__pill--white"
-            aria-label={`대표번호 ${headerContent.phone} 전화걸기`}
+            aria-label={`대표번호 ${contact.phone} 전화걸기`}
           >
-            {headerContent.phone}
+            {contact.phone}
           </a>
         </nav>
 
         {/* 모바일 우측 액션 (전화 + 햄버거) */}
         <div className="header__mobile-actions">
           <a
-            href={headerContent.phoneHref}
+            href={contact.phoneHref}
             className="header__mobile-call"
             aria-label="전화상담"
           >
-            {headerContent.phone}
+            {contact.phone}
           </a>
           <button
             type="button"
@@ -104,6 +112,9 @@ export default function Header() {
               {menuItem.label}
             </button>
           ))}
+          <a href="/" className="header__mobile-link">
+            다른 현장 보기
+          </a>
           <button
             type="button"
             className="header__mobile-cta"

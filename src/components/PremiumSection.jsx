@@ -2,21 +2,20 @@
   프리미엄 섹션 (#premium) - diling.kr/jeil-a6 2열 포토 카드 그리드 벤치마킹
 */
 
-import { premiumContent } from "../data/siteContent";
 
-export default function PremiumSection() {
+export default function PremiumSection(content) {
   return (
-    <section id={premiumContent.sectionId} className="landing-section landing-section--alt">
+    <section id={content.sectionId} className={`landing-section ${content.altBg ? "landing-section--alt" : ""}`}>
       <div className="landing-frame">
         <div className="section-heading">
-          <p className="section-heading__eng">{premiumContent.engTitle}</p>
-          <h2 className="section-heading__title">{premiumContent.sectionTitle}</h2>
+          <p className="section-heading__eng">{content.engTitle}</p>
+          <h2 className="section-heading__title">{content.sectionTitle}</h2>
           <span className="section-heading__divider" />
-          <p className="section-heading__lead">{premiumContent.headline}</p>
+          <p className="section-heading__lead">{content.headline}</p>
         </div>
 
         <div className="premium-grid">
-          {premiumContent.items.map((item, idx) => (
+          {content.items.map((item, idx) => (
             <article className="premium-card" key={idx}>
               <div className="premium-card__media">
                 <img

@@ -4,27 +4,26 @@
 */
 
 import { useState } from "react";
-import { blockTabContent } from "../data/siteContent";
 
-export default function BlockTabSection() {
-  const [activeTabId, setActiveTabId] = useState(blockTabContent.tabs[0].id);
+export default function BlockTabSection(content) {
+  const [activeTabId, setActiveTabId] = useState(content.tabs[0].id);
   const currentTab =
-    blockTabContent.tabs.find((tab) => tab.id === activeTabId) ||
-    blockTabContent.tabs[0];
+    content.tabs.find((tab) => tab.id === activeTabId) ||
+    content.tabs[0];
 
   return (
-    <section id={blockTabContent.sectionId} className="landing-section">
+    <section id={content.sectionId} className={`landing-section ${content.altBg ? "landing-section--alt" : ""}`}>
       <div className="landing-frame">
         <div className="section-heading">
-          <p className="section-heading__eng">{blockTabContent.engTitle}</p>
-          <h2 className="section-heading__title">{blockTabContent.sectionTitle}</h2>
+          <p className="section-heading__eng">{content.engTitle}</p>
+          <h2 className="section-heading__title">{content.sectionTitle}</h2>
           <span className="section-heading__divider" />
-          <p className="section-heading__desc">{blockTabContent.sectionDescription}</p>
+          <p className="section-heading__desc">{content.sectionDescription}</p>
         </div>
 
         {/* 세그먼트 탭 바 */}
         <div className="segment-tabs" role="tablist" aria-label="블록 및 타입 선택">
-          {blockTabContent.tabs.map((tab) => {
+          {content.tabs.map((tab) => {
             const isActive = tab.id === currentTab.id;
             return (
               <button
@@ -61,14 +60,21 @@ export default function BlockTabSection() {
             ))}
           </div>
 
-          <div className="block-panel__image-wrap">
-            <img
-              src={currentTab.imagePath}
-              alt={currentTab.imageAlt}
-              className="block-panel__image"
-              loading="lazy"
-            />
-          </div>
+          {(currentTab.images || [{ src: currentTab.imagePath, alt: currentTab.imageAlt }]).map(
+            (image) => (
+              <figure className="block-panel__image-wrap" key={image.src}>
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="block-panel__image"
+                  loading="lazy"
+                />
+                {image.caption && (
+                  <figcaption className="block-panel__caption">{image.caption}</figcaption>
+                )}
+              </figure>
+            )
+          )}
         </div>
       </div>
     </section>

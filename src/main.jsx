@@ -2,9 +2,23 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import Home from './Home.jsx'
+import { findProject } from './projects/index.js'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = document.documentElement
+const pageId = root.dataset.page
+const site = findProject(pageId)
+
+let page
+if (pageId === 'home') {
+  page = <Home />
+} else if (site?.status === 'open') {
+  for (const [name, value] of Object.entries(site.theme || {})) {
+    root.style.setProperty(name, value)
+  }
+  page = <App site={site} />
+} else {
+  page = <Home endedName={site?.name} isNotice />
+}
+
+createRoot(document.getElementById('root')).render(<StrictMode>{page}</StrictMode>)
