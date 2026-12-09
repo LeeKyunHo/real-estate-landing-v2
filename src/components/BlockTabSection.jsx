@@ -60,21 +60,21 @@ export default function BlockTabSection(content) {
             ))}
           </div>
 
-          {(currentTab.images || [{ src: currentTab.imagePath, alt: currentTab.imageAlt }]).map(
-            (image) => (
+          {(currentTab.images || [{ src: currentTab.imagePath, alt: currentTab.imageAlt }])
+            .filter((image) => image.src)
+            .map((image) => (
               <figure className="block-panel__image-wrap" key={image.src}>
                 <img
                   src={image.src}
                   alt={image.alt}
-                  className="block-panel__image"
+                  className={`block-panel__image ${image.portrait ? "block-panel__image--portrait" : ""}`}
                   loading="lazy"
                 />
                 {image.caption && (
                   <figcaption className="block-panel__caption">{image.caption}</figcaption>
                 )}
               </figure>
-            )
-          )}
+            ))}
         </div>
       </div>
     </section>
