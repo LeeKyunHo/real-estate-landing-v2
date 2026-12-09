@@ -70,6 +70,16 @@ const site = {
       ],
     },
     {
+      type: "video",
+      menuLabel: "영상",
+      sectionId: "video",
+      engTitle: "VIDEO",
+      sectionTitle: "영상으로 보기",
+      items: [
+        { title: "견본주택 둘러보기", src: "/videos/pungkyungchae/shorts.mp4", poster: `${IMG}/shorts-poster.jpg` },
+      ],
+    },
+    {
       type: "images",
       sectionId: "complex",
       menuLabel: "단지안내",
