@@ -1,6 +1,7 @@
 /*
   중앙공원 롯데캐슬 시그니처 콘텐츠 데이터
-  수치: 사전 교육자료(바론피앤에스, 2023.12 조사 기준)의 사업개요·블록별 공급표. 사이트 게시 허락 받음(2026.12.10).
+  타입별 세대수·면적: 참고 홈페이지(firstclassmodelhome.com/modelhom36) 우선 적용(2026.12.10)
+  그 외 수치: 사전 교육자료(바론피앤에스, 2023.12 조사 기준)의 사업개요·블록별 공급표. 사이트 게시 허락 받음(2026.12.10).
   입주 예정(2027년 8월)은 클라이언트 확인 값. 분양가·계약조건은 상담으로 안내.
   이미지: 교육자료 속 조감도·배치도·공원 종합계획도 (public/images/lotte)
 */
@@ -9,7 +10,7 @@ import { defaultContact } from "../common.js";
 const IMG = "/images/lotte";
 const CG_NOTE = "조감도·배치도는 이해를 돕기 위한 CG로 실제와 다를 수 있으며 인허가와 설계 변경에 따라 달라질 수 있습니다.";
 const PARK_NOTE = "공원 조성계획은 관계기관 사정에 따라 변경될 수 있습니다.";
-const TYPE_NOTE = "블록별 공급 타입과 면적입니다. 잔여 세대와 분양가는 상담 시 안내해 드립니다.";
+const TYPE_NOTE = "현재 안내 중인 타입입니다. 타입과 동·호수에 따라 평면이 다를 수 있으며, 잔여 세대와 분양가는 상담 시 안내해 드립니다.";
 
 const site = {
   id: "lotte",
@@ -181,7 +182,7 @@ const site = {
       menuLabel: "타입안내",
       engTitle: "UNIT TYPE",
       sectionTitle: "타입안내",
-      sectionDescription: "블록을 선택하면 타입별 세대수와 면적을 볼 수 있습니다.",
+      sectionDescription: "블록을 선택하면 안내 중인 타입의 세대수와 전용면적을 볼 수 있습니다.",
       tabs: [
         {
           id: "1bl",
@@ -190,12 +191,12 @@ const site = {
           badge: "12개동 · 중대형·펜트하우스",
           accentColor: "#7a1f2b",
           summary: [
-            { title: "114㎡", value: "471세대 · 전용 114.96㎡ · 공급 146.20㎡" },
-            { title: "119㎡A", value: "99세대 · 전용 119.94㎡ · 공급 152.33㎡" },
-            { title: "119㎡B", value: "152세대 · 전용 119.95㎡ · 공급 152.31㎡" },
-            { title: "135㎡A", value: "102세대 · 전용 135.97㎡ · 공급 172.78㎡" },
-            { title: "135㎡B", value: "102세대 · 전용 135.98㎡ · 공급 173.14㎡" },
-            { title: "펜트하우스", value: "211㎡ 2세대 · 233㎡ 1세대" },
+            { title: "114㎡", value: "471세대 · 전용 114.96㎡" },
+            { title: "119㎡A", value: "99세대 · 전용 119.94㎡" },
+            { title: "119㎡B", value: "152세대 · 전용 119.97㎡" },
+            { title: "135㎡A", value: "102세대 · 전용 135.97㎡" },
+            { title: "135㎡B", value: "102세대 · 전용 135.98㎡" },
+            { title: "펜트하우스", value: "211㎡P 2세대 · 233㎡P 1세대" },
           ],
           images: [{ src: `${IMG}/siteplan-1bl.jpg`, alt: "1BL 단지 배치도", caption: `1BL 단지 배치도 · ${TYPE_NOTE}` }],
         },
@@ -206,11 +207,10 @@ const site = {
           badge: "13개동 · 서구 금호동",
           accentColor: "#7a1f2b",
           summary: [
-            { title: "121㎡", value: "144세대 · 전용 121.96㎡ · 공급 150.50㎡" },
-            { title: "139㎡A", value: "185세대 · 전용 139.98㎡ · 공급 172.32㎡" },
-            { title: "139㎡B·C·D", value: "174세대 (B 20 · C 77 · D 77) · 전용 약 140㎡" },
-            { title: "166㎡", value: "4세대 · 전용 166.98㎡ · 지하 특화" },
-            { title: "84㎡A·B", value: "408세대 (임대)" },
+            { title: "121㎡", value: "144세대 · 전용 121.96㎡" },
+            { title: "139㎡B-1", value: "20세대 · 전용 140.00㎡" },
+            { title: "139㎡C", value: "77세대 · 전용 139.96㎡" },
+            { title: "139㎡D", value: "20세대 · 전용 140.00㎡" },
           ],
           images: [{ src: `${IMG}/siteplan-2bl.jpg`, alt: "2BL 단지 배치도", caption: `2BL 단지 배치도 · ${TYPE_NOTE}` }],
         },
@@ -221,11 +221,12 @@ const site = {
           badge: "14개동 · 서구 풍암동",
           accentColor: "#7a1f2b",
           summary: [
-            { title: "84㎡A·B", value: "206세대 (A 175 · B 31) · 공급 약 113㎡" },
-            { title: "102㎡", value: "164세대 · 전용 102.97㎡ · 공급 129.87㎡" },
-            { title: "121㎡", value: "170세대 · 전용 121.96㎡ · 공급 153.13㎡" },
-            { title: "139㎡A·B·C", value: "378세대 (A 123 · B 129 · C 126) · 전용 약 140㎡" },
-            { title: "166㎡", value: "10세대 · 전용 166.98㎡ · 지하 특화" },
+            { title: "84㎡A", value: "175세대 · 전용 84.94㎡ · 일반분양" },
+            { title: "84㎡B", value: "31세대 · 전용 84.98㎡ · 일반분양" },
+            { title: "102㎡", value: "164세대 · 전용 102.97㎡" },
+            { title: "139㎡A", value: "123세대 · 전용 139.98㎡" },
+            { title: "139㎡B-2", value: "129세대 · 전용 139.99㎡" },
+            { title: "166㎡ (지하 특화)", value: "10세대 · 전용 166.98㎡" },
           ],
           images: [{ src: `${IMG}/bird-2bl.jpg`, alt: "2BL 조감도", caption: `2BL 조감도 · ${TYPE_NOTE}` }],
         },
