@@ -29,6 +29,68 @@ export default function EventPopup() {
 
   if (!popup || !isOpen) return null;
 
+  if (popup.variant === "event") {
+    return (
+      <div className="popup-overlay" role="dialog" aria-modal="true" aria-label={popup.title}>
+        <div className="popup evt">
+          <button type="button" onClick={closePopup} className="evt__x" aria-label="닫기">×</button>
+          <div className="evt__top">
+            <p className="evt__kicker">{popup.kicker}</p>
+            <p className="evt__title">{popup.title}</p>
+            <ul className="evt__rows">
+              {popup.rows.map((r) => (
+                <li key={r.label}>
+                  <span className="evt__icon" aria-hidden="true">{r.icon}</span>
+                  <span className="evt__label">{r.label}</span>
+                  <span className={r.gold ? "evt__value evt__value--gold" : "evt__value"}>{r.value}</span>
+                </li>
+              ))}
+            </ul>
+            {popup.giftEmoji && <div className="evt__gift" aria-hidden="true">{popup.giftEmoji}</div>}
+          </div>
+
+          {popup.festa && (
+            <div className="evt__festa">
+              <p className="evt__festa-title">
+                <span>{popup.festa.brand}</span> {popup.festa.title}
+              </p>
+              <p className="evt__festa-meta">{popup.festa.meta}</p>
+              <ol className="evt__prizes">
+                {popup.festa.prizes.map((z, i) => (
+                  <li key={z}>
+                    <b>{i + 1}등</b>
+                    {z}
+                  </li>
+                ))}
+              </ol>
+              {popup.festa.note && <p className="evt__festa-note">{popup.festa.note}</p>}
+            </div>
+          )}
+
+          <div className="evt__body">
+            <div className="popup-big__actions evt__actions">
+              <a href={contact.phoneHref} className="popup-big__call evt__call">
+                전화 {contact.phone}
+              </a>
+              <a href={contact.kakaoHref} target="_blank" rel="noopener noreferrer" className="popup-btn popup-big__kakao">
+                카카오톡 상담하기
+              </a>
+            </div>
+            {popup.note && <p className="promo__note">{popup.note}</p>}
+            <div className="popup-buttons">
+              <button type="button" onClick={closePopup} className="popup-close">
+                닫기
+              </button>
+              <button type="button" onClick={hideToday} className="popup-hide">
+                오늘 하루 보지 않기
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (popup.variant === "promo") {
     return (
       <div className="popup-overlay" role="dialog" aria-modal="true" aria-label={popup.headline}>
