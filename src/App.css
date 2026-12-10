@@ -166,7 +166,20 @@ section[id] {
   font-size: 15px;
   font-weight: 600;
   padding: 6px 8px;
+  white-space: nowrap;
   transition: color 0.2s, opacity 0.2s;
+}
+
+/* 메뉴가 많은 현장(8개 이상)도 한 줄로 보이도록 중간 폭에서는 간격과 글자를 줄입니다. */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .header__nav {
+    gap: 4px;
+  }
+
+  .header__nav-button {
+    font-size: 13px;
+    padding: 6px 5px;
+  }
 }
 
 .header__nav-button:hover {
