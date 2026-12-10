@@ -6,7 +6,7 @@ export default function EventPopup() {
   const { id, contact, popup } = useSite();
   const [isOpen, setIsOpen] = useState(() => {
     try {
-      const lastSeen = Number(localStorage.getItem(`eventPopupSeen:${id}`));
+      const lastSeen = Number(localStorage.getItem(`eventPopupSeen:v2:${id}`));
       const now = Date.now();
       const oneDay = 24 * 60 * 60 * 1000;
       return !lastSeen || now - lastSeen > oneDay;
@@ -21,7 +21,7 @@ export default function EventPopup() {
 
   const hideToday = () => {
     try {
-      localStorage.setItem(`eventPopupSeen:${id}`, Date.now().toString());
+      localStorage.setItem(`eventPopupSeen:v2:${id}`, Date.now().toString());
     } catch {
       // ignore
     }
