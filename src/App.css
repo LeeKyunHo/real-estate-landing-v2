@@ -1903,3 +1903,221 @@ section[id] {
 .popup--big .popup-buttons {
   margin: 12px 20px 0;
 }
+
+/* 이벤트 배너형 팝업 (popup.variant: "promo") */
+.promo {
+  max-width: 460px;
+  padding: 0;
+  overflow: hidden;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #fffaf0 0%, #fbefd9 100%);
+  border: 2px solid #d4a64a;
+}
+
+.promo__head {
+  padding: 18px 16px 4px;
+}
+
+.promo__slogan {
+  margin: 0;
+  font-size: 12px !important;
+  letter-spacing: 0.2em;
+  color: #8a6a2a !important;
+  font-weight: 700;
+}
+
+.promo__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.promo__name {
+  font-family: "Noto Serif KR", serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: #2a1a10;
+}
+
+.promo__tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #6d1424;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.promo__main {
+  margin: 12px 12px 0;
+  padding: 16px 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #5a0f1c 0%, #8b1a2e 55%, #5a0f1c 100%);
+  box-shadow: 0 8px 20px rgba(90, 15, 28, 0.35), inset 0 0 0 2px #d4a64a;
+}
+
+.promo__lead {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #fff6e0;
+  color: #6d1424 !important;
+  font-size: 15px !important;
+  font-weight: 800;
+}
+
+.promo__headline {
+  margin: 10px 0 0;
+  font-size: 22px !important;
+  font-weight: 900;
+  color: #fff !important;
+  line-height: 1.15 !important;
+}
+
+.promo__gold {
+  display: block;
+  font-size: clamp(44px, 13vw, 58px);
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #fff3b0 0%, #f2c94c 45%, #c8901e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.promo__details {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.promo__details li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(212, 166, 74, 0.5);
+  color: #fbe9c4;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.promo__details strong {
+  color: #ffd76a;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.promo__gift {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 12px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid #d4a64a;
+  text-align: left;
+}
+
+.promo__gift-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.promo__gift-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.promo__gift-text strong {
+  font-size: 18px;
+  font-weight: 900;
+  color: #6d1424;
+}
+
+.promo__gift-text span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b3a2a;
+}
+
+.promo__gift-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #6d1424;
+  color: #ffd76a;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  box-shadow: inset 0 0 0 2px #d4a64a;
+  white-space: pre-line;
+}
+
+.promo__call {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 14px 18px;
+  background:
+    linear-gradient(90deg, rgba(74, 10, 22, 0.96) 0%, rgba(90, 15, 28, 0.85) 55%, rgba(90, 15, 28, 0.2) 100%),
+    var(--promo-bg, none) right center / cover no-repeat,
+    #5a0f1c;
+  color: #fff;
+  text-align: left;
+}
+
+.promo__call-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fbe9c4;
+}
+
+.promo__call-num {
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffd76a;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.promo__call-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.promo__body {
+  padding: 12px 16px 16px;
+  background: #fff;
+}
+
+.promo__kakao {
+  margin-top: 0 !important;
+}
+
+.promo__note {
+  margin: 10px 0 0;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: #6b7280 !important;
+}

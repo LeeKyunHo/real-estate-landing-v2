@@ -38,6 +38,27 @@ const site = {
   },
 
   contact: defaultContact,
+
+  popup: {
+    variant: "promo",
+    slogan: "모든 순간 빛날 인생의 자부심",
+    siteName: "중앙공원 롯데캐슬",
+    tag: "전세임대 / 일반분양",
+    lead: "방문예약 후 지금 계약하면",
+    headline: "1억 원 상당",
+    headlineTail: "혜택 제공",
+    details: [
+      { label: "발코니 무상", value: "최대 7,500만 원" },
+      { label: "중도금 이자 절감", value: "약 2,500만 원" },
+    ],
+    gift: {
+      title: "와인 및 상품권",
+      sub: "방문예약 고객님 사은품 증정",
+      badge: "선착순\n한정수량",
+    },
+    imagePath: "/images/lotte/hero.jpg",
+    note: "발코니 무상은 일부 한정 세대에 적용되며, 이자 절감액은 대출 조건에 따라 달라질 수 있습니다. 세대별 혜택은 담당자 상담으로 안내해 드리며, 혜택은 변경·조기 종료될 수 있습니다.",
+  },
   header: { logoText: "중앙공원 롯데캐슬", logoSub: "시그니처 2,772세대" },
 
   hero: {

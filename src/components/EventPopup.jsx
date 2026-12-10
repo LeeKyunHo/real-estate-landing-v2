@@ -29,6 +29,71 @@ export default function EventPopup() {
 
   if (!popup || !isOpen) return null;
 
+  if (popup.variant === "promo") {
+    return (
+      <div className="popup-overlay" role="dialog" aria-modal="true" aria-label={popup.headline}>
+        <div className="popup promo">
+          <div className="promo__head">
+            {popup.slogan && <p className="promo__slogan">{popup.slogan}</p>}
+            <div className="promo__brand">
+              <span className="promo__name">{popup.siteName}</span>
+              {popup.tag && <span className="promo__tag">{popup.tag}</span>}
+            </div>
+          </div>
+
+          <div className="promo__main">
+            {popup.lead && <p className="promo__lead">{popup.lead}</p>}
+            <p className="promo__headline">
+              <span className="promo__gold">{popup.headline}</span> {popup.headlineTail}
+            </p>
+            {popup.details && (
+              <ul className="promo__details">
+                {popup.details.map((d) => (
+                  <li key={d.label}>
+                    <span>{d.label}</span>
+                    <strong>{d.value}</strong>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {popup.gift && (
+            <div className="promo__gift">
+              <span className="promo__gift-icon" aria-hidden="true">🍷🎁</span>
+              <div className="promo__gift-text">
+                <strong>{popup.gift.title}</strong>
+                <span>{popup.gift.sub}</span>
+              </div>
+              {popup.gift.badge && <span className="promo__gift-badge">{popup.gift.badge}</span>}
+            </div>
+          )}
+
+          <a href={contact.phoneHref} className="promo__call" style={popup.imagePath ? { "--promo-bg": `url(${popup.imagePath})` } : undefined}>
+            <span className="promo__call-label">예약/상담</span>
+            <span className="promo__call-num">{contact.phone}</span>
+            <span className="promo__call-sub">{popup.siteName} 모델하우스 방문예약</span>
+          </a>
+
+          <div className="promo__body">
+            <a href={contact.kakaoHref} target="_blank" rel="noopener noreferrer" className="popup-btn promo__kakao">
+              카카오톡 상담하기
+            </a>
+            {popup.note && <p className="promo__note">{popup.note}</p>}
+            <div className="popup-buttons">
+              <button type="button" onClick={closePopup} className="popup-close">
+                닫기
+              </button>
+              <button type="button" onClick={hideToday} className="popup-hide">
+                오늘 하루 보지 않기
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (popup.variant === "big") {
     return (
       <div className="popup-overlay" role="dialog" aria-modal="true" aria-label={popup.amount}>
