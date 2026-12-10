@@ -2420,7 +2420,7 @@ section[id] {
 .brand__reserve {
   background: var(--color-primary);
   color: #fff;
-  box-shadow: 0 8px 18px rgba(194, 58, 18, 0.28);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
 }
 
 .brand__call {
@@ -2494,4 +2494,35 @@ section[id] {
   margin: 14px -18px -18px;
   aspect-ratio: 940 / 630;
   object-fit: cover;
+}
+
+.brand__offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.brand__offer-label {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.brand__offer-amount {
+  font-size: 30px;
+  font-weight: 900;
+  color: #ffe27a;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand__offer-note {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
 }

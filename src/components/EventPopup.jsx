@@ -44,9 +44,11 @@ export default function EventPopup() {
           </div>
           <div className="brand__content">
             <div className="brand__logo">
-              <svg viewBox="0 0 60 60" aria-hidden="true">
-                <path d="M2 30 L30 8 L58 30 L30 52 Z M30 20 L16 30 L30 40 L24 30 Z" fill="var(--color-primary)" fillRule="evenodd" />
-              </svg>
+              {popup.logoIcon !== false && (
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                  <path d="M2 30 L30 8 L58 30 L30 52 Z M30 20 L16 30 L30 40 L24 30 Z" fill="var(--color-primary)" fillRule="evenodd" />
+                </svg>
+              )}
               <span>
                 <small>{popup.logoSmall}</small>
                 {popup.logoLines.map((l) => (
@@ -66,6 +68,13 @@ export default function EventPopup() {
               <br />
               {popup.subLead} <strong>{popup.subStrong}</strong>
             </p>
+            {popup.offer && (
+              <div className="brand__offer">
+                <span className="brand__offer-label">{popup.offer.label}</span>
+                <strong className="brand__offer-amount">{popup.offer.amount}</strong>
+                {popup.offer.note && <span className="brand__offer-note">{popup.offer.note}</span>}
+              </div>
+            )}
             <div className="brand__actions">
               <button type="button" className="brand__reserve" onClick={goReserve}>
                 방문예약 신청

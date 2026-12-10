@@ -260,15 +260,28 @@ const site = {
   ],
 
   popup: {
-    variant: "big",
-    eyebrow: "송암공원 중흥 SK뷰 · 108㎡",
-    label: "108㎡ 계약 시 현금 캐시백",
-    amount: "1,500만 원",
-    description: "지금 108㎡를 계약하시면 현금 1,500만 원을 돌려드립니다. 지급 시기와 조건은 상담 시 안내해 드립니다.",
-    note: "※ 혜택은 조기 종료될 수 있습니다.",
-    keyword: "팝업 보고 왔어요",
-    reward: "스타벅스 커피 쿠폰을 드립니다.",
+    variant: "brand",
+    imagePath: `${IMG}/hero/hero-main.jpg`,
+    script: "Songam Park SK VIEW",
+    logoIcon: false,
+    logoSmall: "송암공원 중흥S-클래스",
+    logoLines: ["SK VIEW"],
+    eyebrow: "약 37만㎡ 송암근린공원 옆 숲세권",
+    headline: "공원을 품은",
+    headlineAccent: "1,575세대",
+    headlineTail: " 대단지",
+    sub: "2028년 1월 입주 예정 · 단지 옆 초등학교 계획",
+    subLead: "송암공원 중흥 SK뷰",
+    subStrong: "지금 계약 가능",
+    offer: {
+      label: "108㎡ 계약 시 현금 캐시백",
+      amount: "1,500만 원",
+      note: "지급 시기와 조건은 상담 시 안내 · 혜택은 조기 종료될 수 있습니다.",
+    },
+    chips: ["최고 27층 · 17개동", "전용 84~108㎡", "광주 남구 송하동"],
+    note: "이미지는 CG로 실제와 다를 수 있으며, 초등학교 등 주변 계획은 관계기관 사정에 따라 변경될 수 있습니다.",
   },
+
 
   reservation: {
     hours: "매일 10:00 ~ 18:00",
