@@ -17,7 +17,7 @@ const site = {
   meta: {
     title: "송암공원 중흥S-클래스 SK VIEW | 모델하우스 방문예약",
     description:
-      "광주 남구 송암공원 중흥S-클래스 SK VIEW 1,575세대 대단지 · 송암근린공원 민간공원 특례사업 · 모델하우스 방문예약 안내",
+      "광주 남구 송암공원 중흥S-클래스 SK VIEW · 지하 3층~지상 27층 17개동 1,575세대 · 2027년 8월 입주 예정 · 송암근린공원 민간공원 특례사업 · 모델하우스 방문예약 안내",
     image: `${IMG}/hero/hero-main.jpg`,
   },
 
@@ -25,7 +25,7 @@ const site = {
     location: "광주 남구 송하동 · 송암근린공원",
     highlight: "1,575세대 대단지",
     note: "단지 옆 초등학교 계획",
-    facts: ["1,575세대", "전용 84~108㎡"],
+    facts: ["1,575세대", "최고 27층", "전용 84~108㎡"],
     imagePath: `${IMG}/hero/hero-main.jpg`,
   },
 
@@ -45,6 +45,7 @@ const site = {
     headlineAccent: "송암공원 중흥 SK뷰",
     headlineSub: "약 37만㎡ 송암근린공원 옆 1,575세대 대단지",
     ribbons: [
+      "2027년 8월 입주 예정",
       "단지 바로 옆 초등학교 설립 계획(계획 단계)",
       "전용 84㎡ · 108㎡, 총 1,575세대",
     ],
@@ -66,7 +67,11 @@ const site = {
       specs: [
         { label: "단지명", value: "송암공원 중흥S-클래스 SK VIEW" },
         { label: "위치", value: "광주광역시 남구 송하동 일원 (송암근린공원 민간공원 특례사업)" },
+        { label: "규모", value: "지하 3층 ~ 지상 27층, 17개동 (남향 위주 배치)" },
         { label: "총 세대수", value: "총 1,575세대 (84㎡A 591 · 84㎡B 419 · 84㎡C 196 · 108㎡ 369)" },
+        { label: "주차 대수", value: "총 2,400대 (세대당 1.52대)" },
+        { label: "입주 예정", value: "2027년 8월" },
+        { label: "분양가 · 계약조건", value: "상담 시 안내" },
         { label: "교육환경", value: "단지 바로 옆 초등학교(계획) · 효천·진월·봉선동 학원가 인접" },
         { label: "교통환경", value: "서문대로 · 송암IC · 효덕IC · 제2순환도로 · 효천역 쾌속 교통망" },
         { label: "자연환경", value: "약 37만㎡ 송암근린공원(생태학습장·야영장 등) 인접 숲세권" },
@@ -225,6 +230,30 @@ const site = {
             { title: "특징", value: "확장형 드레스룸(옵션)과 주방 팬트리(옵션), 거실 폭 약 5.1m" },
           ],
           images: [{ src: `${IMG}/floorplan/floorplan-4.jpg`, alt: "송암공원 중흥 SK뷰 108㎡ 평면도", caption: `송암공원 중흥 SK뷰 108㎡ 평면도 · ${PLAN_NOTE}` }],
+        },
+      ],
+    },
+    {
+      type: "images",
+      sectionId: "contract",
+      menuLabel: "분양조건",
+      altBg: true,
+      engTitle: "CONTRACT",
+      sectionTitle: "분양조건",
+      sectionDescription: "타입과 층에 따라 분양가와 계약조건이 다릅니다. 상담사가 잔여 세대와 함께 안내해 드립니다.",
+      items: [
+        {
+          title: "2027년 8월 입주 예정",
+          description: "입주 시기는 공사 진행에 따라 달라질 수 있습니다.",
+        },
+        {
+          title: "분양가 · 계약조건은 상담으로 안내",
+          highlight: "대표번호 1844-0729",
+          description: "원하시는 타입을 말씀해 주시면 현재 남아 있는 세대와 분양가, 계약금·중도금 조건을 바로 확인해 안내해 드립니다.",
+        },
+        {
+          title: "방문예약 후 견본주택 상담",
+          description: "미리 예약하시면 관심 타입 위주로 기다림 없이 상담받으실 수 있습니다.",
         },
       ],
     },
