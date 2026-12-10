@@ -130,6 +130,12 @@ const site = {
       sectionDescription: "11개 동이 학림천을 따라 길게 이어지는 배치입니다.",
       items: [
         {
+          title: "단지 모형",
+          description: "견본주택에 전시된 단지 모형입니다. 단지 앞 도로와 학림천 쪽 조경 계획을 볼 수 있습니다.",
+          note: MODEL_NOTE,
+          imagePath: `${IMG}/model-1.jpg`,
+        },
+        {
           title: "단지 배치도",
           highlight: "601동 ~ 611동 · 총 638세대",
           description:
@@ -152,12 +158,6 @@ const site = {
             "동별로 층과 호수가 어떤 타입인지 색으로 구분한 표입니다. 파란색은 84A, 보라색은 84B, 주황색은 115A, 연한 주황색은 129A를 나타냅니다. 자세한 동·호수 배정은 상담 시 안내해 드립니다.",
           note: "동·호수 구성은 공급 과정에서 달라질 수 있습니다.",
           imagePath: `${IMG}/units-map.jpg`,
-        },
-        {
-          title: "단지 모형",
-          description: "견본주택에 전시된 단지 모형입니다. 단지 앞 도로와 학림천 쪽 조경 계획을 볼 수 있습니다.",
-          note: MODEL_NOTE,
-          imagePath: `${IMG}/model-1.jpg`,
         },
       ],
     },
