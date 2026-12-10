@@ -2526,3 +2526,29 @@ section[id] {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.85);
 }
+
+/* 팝업 방문예약 버튼 (카카오 대신) */
+.popup-btn.popup-reserve {
+  width: 100%;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 800;
+  border: 0;
+  cursor: pointer;
+}
+
+.promo .popup-btn.popup-reserve {
+  background: linear-gradient(180deg, #8b1a2e, #5a0f1c);
+  color: #ffd76a;
+  font-size: 18px;
+}
+
+.evt .popup-btn.popup-reserve {
+  background: linear-gradient(180deg, #f6dc98, #d9a94a);
+  color: #0f2456;
+}
+
+.popup-big__actions .popup-reserve {
+  order: -1;
+  margin-top: 0 !important;
+}

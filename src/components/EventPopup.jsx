@@ -30,11 +30,12 @@ export default function EventPopup() {
 
   if (!popup || !isOpen) return null;
 
+  const goReserve = () => {
+    setIsOpen(false);
+    setTimeout(() => scrollToSection("reservation"), 50);
+  };
+
   if (popup.variant === "brand") {
-    const goReserve = () => {
-      setIsOpen(false);
-      setTimeout(() => scrollToSection("reservation"), 50);
-    };
     return (
       <div className="popup-overlay" role="dialog" aria-modal="true" aria-label={popup.headline}>
         <div className="popup brand">
@@ -156,9 +157,9 @@ export default function EventPopup() {
               <a href={contact.phoneHref} className="popup-big__call evt__call">
                 전화 {contact.phone}
               </a>
-              <a href={contact.kakaoHref} target="_blank" rel="noopener noreferrer" className="popup-btn popup-big__kakao">
-                카카오톡 상담하기
-              </a>
+              <button type="button" onClick={goReserve} className="popup-btn popup-big__reserve popup-reserve">
+              방문예약 신청
+            </button>
             </div>
             {popup.note && <p className="promo__note">{popup.note}</p>}
             <div className="popup-buttons">
@@ -226,9 +227,9 @@ export default function EventPopup() {
           </a>
 
           <div className="promo__body">
-            <a href={contact.kakaoHref} target="_blank" rel="noopener noreferrer" className="popup-btn promo__kakao">
-              카카오톡 상담하기
-            </a>
+            <button type="button" onClick={goReserve} className="popup-btn promo__reserve popup-reserve">
+              방문예약 신청
+            </button>
             {popup.note && <p className="promo__note">{popup.note}</p>}
             <div className="popup-buttons">
               <button type="button" onClick={closePopup} className="popup-close">
@@ -260,16 +261,10 @@ export default function EventPopup() {
             <a href={contact.phoneHref} className="popup-big__call">
               전화 {contact.phone}
             </a>
-            <a href={contact.kakaoHref} target="_blank" rel="noopener noreferrer" className="popup-btn popup-big__kakao">
-              카카오톡 상담하기
-            </a>
+            <button type="button" onClick={goReserve} className="popup-btn popup-big__reserve popup-reserve">
+              방문예약 신청
+            </button>
           </div>
-
-          {popup.keyword && (
-            <p className="popup-big__extra">
-              카카오톡 상담 시 <strong>&ldquo;{popup.keyword}&rdquo;</strong>라고 남겨주시면 {popup.reward}
-            </p>
-          )}
 
           <div className="popup-buttons">
             <button type="button" onClick={closePopup} className="popup-close">
@@ -289,19 +284,14 @@ export default function EventPopup() {
       <div className="popup">
         <h2>{popup.title}</h2>
         <p>
-          카카오톡 상담 시<br />
-          <strong>&ldquo;{popup.keyword}&rdquo;</strong>라고 남겨주시면<br />
+          방문예약 후 견본주택을 찾아 주시면
+          <br />
           {popup.reward}
         </p>
 
-        <a
-          href={contact.kakaoHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="popup-btn"
-        >
-          카카오톡 상담하기
-        </a>
+        <button type="button" onClick={goReserve} className="popup-btn popup-reserve">
+              방문예약 신청
+            </button>
 
         <div className="popup-buttons">
           <button type="button" onClick={closePopup} className="popup-close">
