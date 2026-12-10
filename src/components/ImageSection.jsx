@@ -90,7 +90,9 @@ export default function ImageSection({
             return (
               <article className="content-card" key={`${sectionId}-${index}`}>
                 {item.imagePath && (
-                  <div className="content-card__image-wrap">
+                  <div
+                    className={`content-card__image-wrap ${item.imageSize === "small" ? "content-card__image-wrap--small" : ""}`}
+                  >
                     <img
                       src={item.imagePath}
                       alt={item.title}
