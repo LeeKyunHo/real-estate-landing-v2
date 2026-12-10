@@ -158,7 +158,6 @@ const site = {
           description: "견본주택에 전시된 단지 모형입니다. 단지 앞 도로와 학림천 쪽 조경 계획을 볼 수 있습니다.",
           note: MODEL_NOTE,
           imagePath: `${IMG}/model-1.jpg`,
-          imageSize: "small",
         },
       ],
     },
