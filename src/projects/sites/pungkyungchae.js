@@ -38,11 +38,12 @@ const site = {
     kicker: "방문고객",
     title: "선착순 이벤트",
     rows: [
-      { icon: "📅", label: "기간", value: "2026.12.11(금) ~ 소진 시까지" },
-      { icon: "👥", label: "대상", value: "방문예약 접수 후 방문고객 (선착순 50팀)" },
-      { icon: "🎁", label: "혜택", value: "3단 우산 + 타월세트", gold: true },
+      { iconPath: "/images/pungkyungchae/event/icon-calendar.png", label: "기간", value: "2026.12.11(금) ~ 소진 시까지" },
+      { iconPath: "/images/pungkyungchae/event/icon-people.png", label: "대상", value: "방문예약 접수 후 방문고객 (선착순 50팀)" },
+      { iconPath: "/images/pungkyungchae/event/icon-gift.png", label: "혜택", value: "3단 우산 + 타월세트", gold: true },
     ],
-    giftEmoji: "☂️🎁",
+    giftImage: "/images/pungkyungchae/event/gift.jpg",
+    giftAlt: "3단 우산과 타월세트",
     festa: {
       brand: "풍경채.",
       title: "NEW BEGINNING FESTA",

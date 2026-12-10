@@ -54,7 +54,7 @@ const site = {
     gift: {
       title: "와인 및 상품권",
       sub: "방문예약 고객님 사은품 증정",
-      badge: "선착순\n한정수량",
+      imagePath: "/images/lotte/event/gift.jpg",
     },
     imagePath: "/images/lotte/hero.jpg",
     note: "발코니 무상은 일부 한정 세대에 적용되며, 이자 절감액은 대출 조건에 따라 달라질 수 있습니다. 세대별 혜택은 담당자 상담으로 안내해 드리며, 혜택은 변경·조기 종료될 수 있습니다.",

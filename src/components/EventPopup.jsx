@@ -107,13 +107,21 @@ export default function EventPopup() {
             <ul className="evt__rows">
               {popup.rows.map((r) => (
                 <li key={r.label}>
-                  <span className="evt__icon" aria-hidden="true">{r.icon}</span>
+                  {r.iconPath ? (
+                    <img className="evt__icon evt__icon--img" src={r.iconPath} alt="" aria-hidden="true" />
+                  ) : (
+                    <span className="evt__icon" aria-hidden="true">{r.icon}</span>
+                  )}
                   <span className="evt__label">{r.label}</span>
                   <span className={r.gold ? "evt__value evt__value--gold" : "evt__value"}>{r.value}</span>
                 </li>
               ))}
             </ul>
-            {popup.giftEmoji && <div className="evt__gift" aria-hidden="true">{popup.giftEmoji}</div>}
+            {popup.giftImage ? (
+              <img className="evt__gift-img" src={popup.giftImage} alt={popup.giftAlt || ""} />
+            ) : (
+              popup.giftEmoji && <div className="evt__gift" aria-hidden="true">{popup.giftEmoji}</div>
+            )}
           </div>
 
           {popup.festa && (
@@ -188,8 +196,12 @@ export default function EventPopup() {
           </div>
 
           {popup.gift && (
-            <div className="promo__gift">
-              <span className="promo__gift-icon" aria-hidden="true">🍷🎁</span>
+            <div className={popup.gift.imagePath ? "promo__gift promo__gift--photo" : "promo__gift"}>
+              {popup.gift.imagePath ? (
+                <img className="promo__gift-img" src={popup.gift.imagePath} alt={popup.gift.title} />
+              ) : (
+                <span className="promo__gift-icon" aria-hidden="true">🍷🎁</span>
+              )}
               <div className="promo__gift-text">
                 <strong>{popup.gift.title}</strong>
                 <span>{popup.gift.sub}</span>
