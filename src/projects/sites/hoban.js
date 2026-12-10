@@ -11,7 +11,7 @@ const heroContent = {
   headlineSub: "광주 마지막 분양가 상한제 아파트",
   ribbons: [
     "삼성전자·앰코 3조 2,400억 투자 수혜",
-    "산업단지 특별공급 · 청약통장 없이 신청 가능",
+    "지금 바로 계약 가능",
   ],
   footnote: "（7BL 356세대 · 8BL 449세대 총 805세대 선착순 방문예약）",
   buttonText: "방문예약 상담신청",
@@ -32,7 +32,7 @@ const overviewContent = {
     { label: "총 세대수", value: "총 805세대 (7BL 356세대 / 8BL 449세대)" },
     { label: "공급 타입", value: "7BL: 84㎡ A·B / 8BL: 117㎡ A·B · 135㎡" },
     { label: "주차 대수", value: "7BL 535대(세대당 1.50대) · 8BL 735대(세대당 1.64대)" },
-    { label: "핵심 혜택", value: "분양가 상한제 적용 · 전국청약 · 산단 특별공급" },
+    { label: "핵심 혜택", value: "분양가 상한제 적용 · 지금 바로 계약 가능" },
   ],
 };
 
@@ -120,13 +120,6 @@ const premiumContent = {
       imagePath: "/images/hoban/premium/godeok-chart.jpg",
     },
     {
-      badge: "SPECIAL 3",
-      title: "호반써밋만의 특별한 세 가지",
-      emphasis: "분상제 · 브랜드 · 산단특공",
-      description: "첨단3지구 내 첫 호반써밋 공급과 산업단지 특별공급 혜택을 모두 누리세요.",
-      imagePath: "/images/hoban/premium/special-3.jpg",
-    },
-    {
       badge: "SMART CITY",
       title: "스마트 신도시 프리미엄 8",
       emphasis: "직주근접 · 학세권 · 에코 인프라",
@@ -150,37 +143,34 @@ const premiumContent = {
   ],
 };
 
-/* 4. 단지·청약안내 (#complex) */
+/* 4. 단지안내 (#complex) - 7BL · 8BL */
 const complexContent = {
   sectionId: "complex",
-  engTitle: "COMPLEX & SUBSCRIPTION",
-  sectionTitle: "단지·청약안내",
-  sectionDescription:
-    "시공능력평가 TOP10 호반써밋 브랜드와 산업단지 특별공급 · 1순위 청약 핵심 포인트를 확인하세요.",
+  engTitle: "SITE INFORMATION",
+  sectionTitle: "단지안내",
+  sectionDescription: "호반써밋 첨단3지구는 A7BL(84㎡)과 A8BL(117·135㎡) 두 단지, 총 805세대입니다.",
   items: [
+    {
+      title: "7BL · 84㎡ 단지",
+      highlight: "5개동 · 356세대",
+      description:
+        "84A 262세대, 84B 94세대로 구성된 국민평형 단지입니다. 전용 84.92~84.94㎡, 공급 115.55~115.61㎡이며 주차는 535대(세대당 1.50대)입니다.",
+      note: "조감도는 CG로 실제와 다를 수 있습니다.",
+      imagePath: "/images/hoban/complex/block7-overview.jpg",
+    },
+    {
+      title: "8BL · 117·135㎡ 단지",
+      highlight: "6개동 · 449세대",
+      description:
+        "117A 221세대, 117B 77세대, 135㎡ 151세대로 구성된 중대형 단지입니다. 전용 117.94~135.94㎡, 공급 146.44~168.38㎡이며 주차는 735대(세대당 1.64대)입니다.",
+      note: "조감도는 CG로 실제와 다를 수 있습니다.",
+      imagePath: "/images/hoban/complex/block8-overview.jpg",
+    },
     {
       title: "호반건설 · 호반써밋 브랜드",
       description:
-        "시공능력평가 TOP10, 주택도시보증공사 AAA등급, 브랜드평가 TOP6의 신뢰할 수 있는 주거 브랜드입니다.",
+        "시공능력평가 TOP10(2023년), 브랜드평가 TOP6(2024년)의 호반건설이 짓는 호반써밋입니다.",
       imagePath: "/images/hoban/complex/brand-hoban.jpg",
-    },
-    {
-      title: "산업단지 특별공급 핵심 포인트",
-      description:
-        "청약통장 불필요, 소득 기준 심사 없음, 대상자 확인서로 신청 가능한 광주 최초 산단 특공 기회입니다.",
-      imagePath: "/images/hoban/complex/special-supply.jpg",
-    },
-    {
-      title: "1순위 청약 체크포인트",
-      description:
-        "만 19세 이상 전국 청약 가능 여부와 세대주·청약통장 요건을 간편하게 확인하실 수 있습니다.",
-      imagePath: "/images/hoban/complex/subscription-check.jpg",
-    },
-    {
-      title: "청약 주요 특징 요약",
-      description:
-        "연구개발특구 전국청약 및 7BL·8BL 동시청약이 가능하며, 자세한 상담은 1844-0729로 문의해 주세요.",
-      imagePath: "/images/hoban/complex/subscription-features.jpg",
     },
   ],
 };
@@ -203,8 +193,6 @@ const blockTabContent = {
         { title: "전용 / 공급", value: "84.92㎡ (25.69평) / 115.61㎡ (34.97평)" },
         { title: "단지 규모", value: "5개동 · 주차 535대 (세대당 1.50대)" },
       ],
-      imagePath: "/images/hoban/complex/block7-overview.jpg",
-      imageAlt: "호반써밋 첨단3지구 7BL 사업개요 및 84타입 안내",
     },
     {
       id: "block8",
@@ -217,8 +205,6 @@ const blockTabContent = {
         { title: "전용 / 공급", value: "117.95~135.94㎡ / 146.44~168.38㎡" },
         { title: "단지 규모", value: "6개동 · 주차 735대 (세대당 1.64대)" },
       ],
-      imagePath: "/images/hoban/complex/block8-overview.jpg",
-      imageAlt: "호반써밋 첨단3지구 8BL 사업개요 및 117·135타입 안내",
     },
   ],
 };
@@ -262,7 +248,7 @@ const hoban = {
     },
     { type: "images", menuLabel: "입지환경", ...locationContent },
     { type: "cards", menuLabel: "프리미엄", altBg: true, ...premiumContent },
-    { type: "images", menuLabel: "청약안내", ...complexContent },
+    { type: "images", menuLabel: "단지안내", ...complexContent },
     { type: "tabs", menuLabel: "타입안내", altBg: true, ...blockTabContent },
   ],
 
