@@ -224,10 +224,28 @@ const hoban = {
   ],
 
   popup: {
-    title: "🎁 방문예약 이벤트",
-    keyword: "팝업 보고 왔어요",
-    reward: "스타벅스 커피 쿠폰을 드립니다.",
+    variant: "brand",
+    imagePath: "/images/hoban/hero/hero-main.jpg",
+    script: "Hoban Summit Cheomdan",
+    logoIcon: false,
+    logoSmall: "HOBAN",
+    logoLines: ["SUMMIT"],
+    eyebrow: "광주연구개발특구 첨단3지구 A7BL · A8BL",
+    headline: "AI 도시 첨단3지구",
+    headlineAccent: "호반써밋",
+    headlineTail: " 805세대",
+    sub: "분양가 상한제 적용 · 지금 바로 계약 가능",
+    subLead: "호반써밋 첨단3지구",
+    subStrong: "7BL · 8BL",
+    offer: {
+      label: "평당 분양가",
+      amount: "1,500만 원대",
+      note: "분양가 상한제 적용 · 블록·타입·층별 분양가는 상담 시 안내해 드립니다.",
+    },
+    chips: ["전용 84~135㎡", "총 11개동", "광주 북구 첨단3지구"],
+    note: "이미지는 CG로 실제와 다를 수 있으며, 주변 개발계획은 관계기관 사정에 따라 변경될 수 있습니다.",
   },
+
 
   reservation: {
     hours: "매일 10:00 ~ 18:00",
