@@ -8,6 +8,7 @@ import { defaultContact } from "../common.js";
 const IMG = "/images/pungkyungchae";
 const MODEL_NOTE = "견본주택 단지 모형 사진으로 실제와 다를 수 있습니다.";
 const UNIT_NOTE = "견본주택 전시 모형 사진으로 실제와 다를 수 있습니다.";
+const CG_NOTE = "CG·투시도·배치도는 이해를 돕기 위한 것으로 실제와 다를 수 있으며 인허가와 설계 변경에 따라 달라질 수 있습니다.";
 const PLAN_NOTE = "평면과 면적은 타입별로 다르며 입주자모집공고를 확인하세요.";
 
 const site = {
@@ -54,8 +55,8 @@ const site = {
       engTitle: "BUSINESS OVERVIEW",
       sectionTitle: "사업안내",
       headline: "광주 첨단3지구에 들어서는\n638세대 제일풍경채",
-      imagePath: `${IMG}/model-3.jpg`,
-      imageAlt: "첨단3지구 제일풍경채 A6BL 단지 모형",
+      imagePath: `${IMG}/bird.jpg`,
+      imageAlt: "첨단3지구 제일풍경채 A6BL 조감도",
       specs: [
         { label: "단지명", value: "첨단3지구 제일풍경채 A6BL" },
         { label: "위치", value: "광주광역시 북구 월출동 810-6번지 일원" },
@@ -81,30 +82,6 @@ const site = {
     },
     {
       type: "images",
-      sectionId: "complex",
-      menuLabel: "단지안내",
-      altBg: true,
-      engTitle: "COMPLEX",
-      sectionTitle: "단지안내",
-      sectionDescription: "견본주택에 전시된 단지 모형입니다.",
-      items: [
-        {
-          title: "단지 모형",
-          highlight: "첨단3지구 A6BL",
-          description: "단지와 인접 도로, 조경 계획을 한눈에 볼 수 있는 모형입니다.",
-          note: MODEL_NOTE,
-          imagePath: `${IMG}/model-1.jpg`,
-        },
-        {
-          title: "도로와 단지 배치",
-          description: "단지 앞 도로와 주변 녹지 계획을 확인하세요.",
-          note: MODEL_NOTE,
-          imagePath: `${IMG}/model-2.jpg`,
-        },
-      ],
-    },
-    {
-      type: "images",
       sectionId: "location",
       menuLabel: "입지환경",
       engTitle: "LOCATION & VISION",
@@ -116,17 +93,23 @@ const site = {
         {
           title: "삼성전자·앰코 투자",
           highlight: "직주근접 수요 기대",
+          imagePath: `${IMG}/dev-map.jpg`,
+          note: "지도 속 개발계획은 변경될 수 있습니다. 지도에는 제일풍경채 A6BL과 주변 산업·주거 부지가 표시되어 있습니다.",
           description:
             "삼성전자 광주사업장 2,400억 원대 투자(2028년 상반기 가동 예정), 앰코 광주공장 3조 원 규모 투자(2028년 가동 예정)가 추진되고 있습니다.",
         },
         {
           title: "국립심뇌혈관센터",
           highlight: "2029년 완공 목표",
+          imagePath: `${IMG}/dev-plan.jpg`,
+          note: "지구개발계획 이미지는 이해를 돕기 위한 것으로 변경될 수 있습니다. 첨단3지구는 AI·R&D 1공구, 주거·상업·제조 3공구 등으로 나뉘어 개발이 계획되어 있습니다.",
           description: "첨단3지구 내 총사업비 769억 원 규모로 설립이 추진되는 국가 심혈관질환 연구시설입니다.",
         },
         {
           title: "광주 의료특화 산업단지",
           highlight: "2029년 준공 목표",
+          imagePath: `${IMG}/medical.jpg`,
+          note: "기사와 사업개요를 정리한 자료입니다. 사업 일정은 관계기관 사정에 따라 변경될 수 있습니다.",
           description:
             "북구 월출동 일원 약 46만㎡, 총사업비 2,671억 원 규모로 조성이 추진 중입니다.",
         },
@@ -137,6 +120,86 @@ const site = {
         },
       ],
     },
+    {
+      type: "images",
+      sectionId: "complex",
+      menuLabel: "단지안내",
+      altBg: true,
+      engTitle: "SITE PLAN",
+      sectionTitle: "단지안내",
+      sectionDescription: "11개 동이 학림천을 따라 길게 이어지는 배치입니다.",
+      items: [
+        {
+          title: "단지 배치도",
+          highlight: "601동 ~ 611동 · 총 638세대",
+          description:
+            "단지는 601동부터 611동까지 11개 동입니다. 타입별 세대수는 84A 282세대, 84B 35세대, 115A 127세대, 129A 194세대입니다. 단지 안에는 어린이놀이터와 커뮤니티 시설이 배치되어 있습니다.",
+          note: CG_NOTE,
+          imagePath: `${IMG}/siteplan.jpg`,
+        },
+        {
+          title: "동 사이 거리(인동거리)",
+          highlight: "단지 폭 약 157m · 길이 약 410m",
+          description:
+            "동과 동 사이 거리를 표시한 도면입니다. 표시된 동 간 거리는 대부분 약 47m~63m입니다.",
+          note: CG_NOTE,
+          imagePath: `${IMG}/distance.jpg`,
+        },
+        {
+          title: "동·호수 배치도",
+          highlight: "최고 20층",
+          description:
+            "동별로 층과 호수가 어떤 타입인지 색으로 구분한 표입니다. 파란색은 84A, 보라색은 84B, 주황색은 115A, 연한 주황색은 129A를 나타냅니다. 자세한 동·호수 배정은 상담 시 안내해 드립니다.",
+          note: "동·호수 구성은 공급 과정에서 달라질 수 있습니다.",
+          imagePath: `${IMG}/units-map.jpg`,
+        },
+        {
+          title: "단지 모형",
+          description: "견본주택에 전시된 단지 모형입니다. 단지 앞 도로와 학림천 쪽 조경 계획을 볼 수 있습니다.",
+          note: MODEL_NOTE,
+          imagePath: `${IMG}/model-1.jpg`,
+        },
+        {
+          title: "도로와 단지 배치",
+          description: "모형에서 본 단지 앞 도로와 주변 녹지 계획입니다.",
+          note: MODEL_NOTE,
+          imagePath: `${IMG}/model-2.jpg`,
+        },
+      ],
+    },
+
+    {
+      type: "cards",
+      sectionId: "premium",
+      menuLabel: "시설",
+      engTitle: "COMMUNITY",
+      sectionTitle: "커뮤니티",
+      headline: "단지 안에서 운동하고 공부하고\n아이를 맡기는 생활 시설",
+      items: [
+        {
+          badge: "ACTIVE",
+          title: "주민공동시설 6가지",
+          emphasis: "피트니스 · GX룸 · 골프연습장 · GDR룸",
+          description: "작은도서관, 주민라운지와 함께 운동 시설을 단지 안에 계획했습니다.",
+          imagePath: `${IMG}/community-1.jpg`,
+        },
+        {
+          badge: "STUDY",
+          title: "스터디라운지 · 주민문화센터",
+          emphasis: "독서실 · 1인 독서실 · 그룹스터디룸",
+          description: "1층에 스터디라운지와 독서실, 주민문화센터를 계획해 아이와 어른 모두 이용할 수 있게 했습니다.",
+          imagePath: `${IMG}/community-2.jpg`,
+        },
+        {
+          badge: "FAMILY",
+          title: "맘스라운지 · 어린이집",
+          emphasis: "다함께돌봄 · 키즈센터",
+          description: "단지 안에서 아이를 돌보고 맡길 수 있는 어린이집, 다함께돌봄센터, 키즈센터를 함께 계획했습니다.",
+          imagePath: `${IMG}/community-3.jpg`,
+        },
+      ],
+    },
+
     {
       type: "tabs",
       sectionId: "floor_plan",
@@ -156,9 +219,11 @@ const site = {
             { title: "구조", value: "4Bay 판상형" },
             { title: "전용면적", value: "84.99㎡ (25.71평)" },
             { title: "공급면적", value: "111.05㎡ (33.59평)" },
+            { title: "계약면적", value: "160.7400㎡ (48.62평)" },
           ],
           images: [
             { src: `${IMG}/unit-84a.jpg`, alt: "84A 견본주택 입구", caption: `84A 견본주택 · ${UNIT_NOTE}`, portrait: true },
+            { src: `${IMG}/plan-84a.jpg`, alt: "84A 평면도", caption: `84A 평면도 · ${PLAN_NOTE}` },
           ],
         },
         {
@@ -171,9 +236,11 @@ const site = {
             { title: "구조", value: "타워형 (2면 개방)" },
             { title: "전용면적", value: "84.99㎡ (25.71평)" },
             { title: "공급면적", value: "111.44㎡ (33.71평)" },
+            { title: "계약면적", value: "161.1300㎡ (48.74평)" },
           ],
           images: [
             { src: `${IMG}/unit-84b.jpg`, alt: "84B 전시 모형", caption: `84B · ${UNIT_NOTE}`, portrait: true },
+            { src: `${IMG}/plan-84b.jpg`, alt: "84B 평면도", caption: `84B 평면도 · ${PLAN_NOTE}` },
           ],
         },
         {
@@ -186,9 +253,11 @@ const site = {
             { title: "구조", value: "4Bay 판상형" },
             { title: "전용면적", value: "115.99㎡ (35.09평)" },
             { title: "공급면적", value: "150.83㎡ (45.63평)" },
+            { title: "계약면적", value: "218.6391㎡ (66.14평)" },
           ],
           images: [
             { src: `${IMG}/unit-115a.jpg`, alt: "115A 전시 모형", caption: `115A · ${UNIT_NOTE}`, portrait: true },
+            { src: `${IMG}/plan-115a.jpg`, alt: "115A 평면도", caption: `115A 평면도 · ${PLAN_NOTE}` },
           ],
         },
         {
@@ -201,8 +270,11 @@ const site = {
             { title: "구조", value: "4Bay 판상형" },
             { title: "전용면적", value: "129.99㎡ (39.32평)" },
             { title: "공급면적", value: "168.83㎡ (51.07평)" },
+            { title: "계약면적", value: "244.8225㎡ (74.06평)" },
           ],
-          images: [],
+          images: [
+            { src: `${IMG}/plan-129a.jpg`, alt: "129A 평면도", caption: `129A 평면도 · ${PLAN_NOTE}` },
+          ],
         },
       ],
     },
