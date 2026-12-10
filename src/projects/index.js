@@ -8,8 +8,9 @@
 import champions from "./sites/champions.js";
 import hoban from "./sites/hoban.js";
 import pungkyungchae from "./sites/pungkyungchae.js";
+import songam from "./sites/songam.js";
 
-export const projects = [champions, pungkyungchae, hoban];
+export const projects = [champions, pungkyungchae, hoban, songam];
 
 export const openProjects = projects.filter((project) => project.status === "open");
 
