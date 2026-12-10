@@ -143,38 +143,6 @@ const premiumContent = {
   ],
 };
 
-/* 4. 단지안내 (#complex) - 7BL · 8BL */
-const complexContent = {
-  sectionId: "complex",
-  engTitle: "SITE INFORMATION",
-  sectionTitle: "단지안내",
-  sectionDescription: "호반써밋 첨단3지구는 A7BL(84㎡)과 A8BL(117·135㎡) 두 단지, 총 805세대입니다.",
-  items: [
-    {
-      title: "7BL · 84㎡ 단지",
-      highlight: "5개동 · 356세대",
-      description:
-        "84A 262세대, 84B 94세대로 구성된 국민평형 단지입니다. 전용 84.92~84.94㎡, 공급 115.55~115.61㎡이며 주차는 535대(세대당 1.50대)입니다.",
-      note: "조감도는 CG로 실제와 다를 수 있습니다.",
-      imagePath: "/images/hoban/complex/block7-overview.jpg",
-    },
-    {
-      title: "8BL · 117·135㎡ 단지",
-      highlight: "6개동 · 449세대",
-      description:
-        "117A 221세대, 117B 77세대, 135㎡ 151세대로 구성된 중대형 단지입니다. 전용 117.94~135.94㎡, 공급 146.44~168.38㎡이며 주차는 735대(세대당 1.64대)입니다.",
-      note: "조감도는 CG로 실제와 다를 수 있습니다.",
-      imagePath: "/images/hoban/complex/block8-overview.jpg",
-    },
-    {
-      title: "호반건설 · 호반써밋 브랜드",
-      description:
-        "시공능력평가 TOP10(2023년), 브랜드평가 TOP6(2024년)의 호반건설이 짓는 호반써밋입니다.",
-      imagePath: "/images/hoban/complex/brand-hoban.jpg",
-    },
-  ],
-};
-
 /* 5. 타입·블록안내 (#floor_plan) - 세그먼트 탭 바 */
 const blockTabContent = {
   sectionId: "floor_plan",
@@ -193,6 +161,8 @@ const blockTabContent = {
         { title: "전용 / 공급", value: "84.92㎡ (25.69평) / 115.61㎡ (34.97평)" },
         { title: "단지 규모", value: "5개동 · 주차 535대 (세대당 1.50대)" },
       ],
+      imagePath: "/images/hoban/complex/block7-overview.jpg",
+      imageAlt: "호반써밋 첨단3지구 7BL 사업개요 및 84타입 안내",
     },
     {
       id: "block8",
@@ -205,6 +175,8 @@ const blockTabContent = {
         { title: "전용 / 공급", value: "117.95~135.94㎡ / 146.44~168.38㎡" },
         { title: "단지 규모", value: "6개동 · 주차 735대 (세대당 1.64대)" },
       ],
+      imagePath: "/images/hoban/complex/block8-overview.jpg",
+      imageAlt: "호반써밋 첨단3지구 8BL 사업개요 및 117·135타입 안내",
     },
   ],
 };
@@ -248,7 +220,6 @@ const hoban = {
     },
     { type: "images", menuLabel: "입지환경", ...locationContent },
     { type: "cards", menuLabel: "프리미엄", altBg: true, ...premiumContent },
-    { type: "images", menuLabel: "단지안내", ...complexContent },
     { type: "tabs", menuLabel: "타입안내", altBg: true, ...blockTabContent },
   ],
 
