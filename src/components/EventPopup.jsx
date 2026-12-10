@@ -29,6 +29,46 @@ export default function EventPopup() {
 
   if (!popup || !isOpen) return null;
 
+  if (popup.variant === "big") {
+    return (
+      <div className="popup-overlay" role="dialog" aria-modal="true" aria-label={popup.amount}>
+        <div className="popup popup--big">
+          <div className="popup-big__top">
+            {popup.eyebrow && <p className="popup-big__eyebrow">{popup.eyebrow}</p>}
+            <p className="popup-big__label">{popup.label}</p>
+            <p className="popup-big__amount">{popup.amount}</p>
+          </div>
+          {popup.description && <p className="popup-big__desc">{popup.description}</p>}
+          {popup.note && <p className="popup-big__note">{popup.note}</p>}
+
+          <div className="popup-big__actions">
+            <a href={contact.phoneHref} className="popup-big__call">
+              전화 {contact.phone}
+            </a>
+            <a href={contact.kakaoHref} target="_blank" rel="noopener noreferrer" className="popup-btn popup-big__kakao">
+              카카오톡 상담하기
+            </a>
+          </div>
+
+          {popup.keyword && (
+            <p className="popup-big__extra">
+              카카오톡 상담 시 <strong>&ldquo;{popup.keyword}&rdquo;</strong>라고 남겨주시면 {popup.reward}
+            </p>
+          )}
+
+          <div className="popup-buttons">
+            <button type="button" onClick={closePopup} className="popup-close">
+              닫기
+            </button>
+            <button type="button" onClick={hideToday} className="popup-hide">
+              오늘 하루 보지 않기
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="popup-overlay" role="dialog" aria-modal="true">
       <div className="popup">

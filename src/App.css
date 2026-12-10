@@ -1811,3 +1811,95 @@ section[id] {
 .home-card__highlight small {
   display: inline-block;
 }
+
+/* 큰 혜택 팝업 (popup.variant: "big") */
+.popup--big {
+  max-width: 520px;
+  padding: 0 0 18px;
+  overflow: hidden;
+}
+
+.popup-big__top {
+  padding: 0 16px 26px;
+  background: var(--color-primary);
+}
+
+.popup-big__eyebrow {
+  margin: 0;
+  padding: 26px 20px 0;
+  font-size: 16px !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.popup-big__label {
+  margin: 10px 0 0;
+  font-size: 26px !important;
+  font-weight: 800;
+  color: #ffffff !important;
+  line-height: 1.3 !important;
+}
+
+.popup-big__amount {
+  margin: 4px 0 0;
+  font-size: clamp(44px, 13vw, 64px) !important;
+  font-weight: 900;
+  line-height: 1.1 !important;
+  color: #ffe27a !important;
+  letter-spacing: -0.02em;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.popup-big__desc {
+  margin: -14px 20px 0;
+  position: relative;
+  padding: 16px 14px;
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: 16px !important;
+  font-weight: 700;
+  color: var(--color-text-main) !important;
+}
+
+.popup-big__note {
+  margin: 12px 20px 0;
+  font-size: 13px !important;
+  color: #c0392b !important;
+  font-weight: 700;
+}
+
+.popup-big__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 20px 0;
+}
+
+.popup-big__call,
+.popup-big__kakao {
+  margin-top: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+.popup-big__call {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.popup-big__extra {
+  margin: 12px 20px 0;
+  font-size: 13px !important;
+}
+
+.popup--big .popup-buttons {
+  margin: 12px 20px 0;
+}
