@@ -50,6 +50,23 @@ const champions = {
   contact: defaultContact,
   header: { logoText: "올 뉴 챔피언스시티", logoSub: "1차 3,216세대" },
 
+  popup: {
+    variant: "brand",
+    imagePath: `${IMG}/hero.jpg`,
+    script: "Gwangju Champions City",
+    logoSmall: "ALL NEW",
+    logoLines: ["CHAMPIONS", "CITY"],
+    eyebrow: "광주 최초 미래복합도시",
+    headline: "광주의 중심에",
+    headlineAccent: "도시의 미래",
+    headlineTail: "를 짓다",
+    sub: "더현대 광주(예정)와 함께 시작하는",
+    subLead: "챔피언스시티 1차",
+    subStrong: "3,216세대",
+    chips: ["최고 49층 · 12개동", "전용 84~214㎡", "광주 북구 임동"],
+    note: "이미지는 CG로 실제와 다를 수 있으며, 주변 개발계획은 관계기관 사정에 따라 변경될 수 있습니다.",
+  },
+
   hero: {
     eyebrow: "광주 북구 임동 올 뉴 챔피언스시티 1차",
     headlineAccent: "1차 계약금 1,000만 원",

@@ -2299,3 +2299,152 @@ section[id] {
 .evt__call {
   background: #0f2456 !important;
 }
+
+/* 브랜드형 팝업 (popup.variant: "brand") */
+.brand {
+  position: relative;
+  max-width: 440px;
+  padding: 0;
+  overflow: hidden;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  text-align: left;
+  border-radius: 24px;
+}
+
+.brand__img {
+  position: relative;
+  aspect-ratio: 16 / 8.5;
+  background-size: cover;
+  background-position: center;
+}
+
+.brand__script {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  text-align: center;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-style: italic;
+  font-size: clamp(24px, 8vw, 34px);
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.brand__content {
+  padding: 22px 24px 18px;
+}
+
+.brand__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand__logo svg {
+  width: 46px;
+  height: 46px;
+}
+
+.brand__logo span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.brand__logo small {
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.brand__logo b {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.brand__eyebrow {
+  margin: 16px 0 0;
+  font-size: 16px !important;
+  font-weight: 800;
+  color: var(--color-primary) !important;
+}
+
+.brand__headline {
+  margin: 8px 0 0;
+  font-size: clamp(28px, 8.6vw, 34px) !important;
+  font-weight: 900;
+  line-height: 1.25 !important;
+  letter-spacing: -0.03em;
+  color: #1a1a1a !important;
+}
+
+.brand__headline em {
+  font-style: normal;
+  color: var(--color-primary);
+}
+
+.brand__sub {
+  margin: 14px 0 0;
+  font-size: 16px !important;
+  color: #6b6b6b !important;
+  line-height: 1.6 !important;
+}
+
+.brand__sub strong {
+  color: #4a4a4a;
+  font-weight: 900;
+}
+
+.brand__actions {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.brand__reserve,
+.brand__call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.brand__reserve {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(194, 58, 18, 0.28);
+}
+
+.brand__call {
+  border: 2px solid #1a1a1a;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+.brand__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.brand__chips span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f6efe7;
+  color: #6b4a33;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brand .popup-buttons {
+  justify-content: center;
+}
