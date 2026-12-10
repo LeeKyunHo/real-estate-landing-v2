@@ -249,10 +249,21 @@ const hoban = {
 
   sections: [
     { type: "overview", menuLabel: "사업안내", ...overviewContent },
+    {
+      type: "video",
+      menuLabel: "영상",
+      altBg: true,
+      sectionId: "video",
+      engTitle: "VIDEO",
+      sectionTitle: "영상으로 보기",
+      items: [
+        { title: "현장 소개 영상", src: "/videos/hoban/shorts.mp4", poster: "/images/hoban/hero/shorts-poster.jpg" },
+      ],
+    },
     { type: "images", menuLabel: "입지환경", ...locationContent },
     { type: "cards", menuLabel: "프리미엄", altBg: true, ...premiumContent },
-    { type: "images", menuLabel: "단지·청약", altBg: true, ...complexContent },
-    { type: "tabs", menuLabel: "타입안내", ...blockTabContent },
+    { type: "images", menuLabel: "청약안내", ...complexContent },
+    { type: "tabs", menuLabel: "타입안내", altBg: true, ...blockTabContent },
   ],
 
   popup: {
@@ -268,7 +279,12 @@ const hoban = {
 
   footer: {
     copyright: "© 2026 호반써밋 첨단3지구 A7BL · A8BL. All rights reserved.",
-    notices: ["본 사이트의 CG 및 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다."],
+    notices: [
+      "사업지: 광주연구개발특구 첨단3지구 A7BL · A8BL",
+      "시공: 호반건설",
+      "본 사이트의 CG와 이미지는 이해를 돕기 위한 것으로 실제와 다를 수 있습니다. 평당가 비교와 시세 관련 내용은 출처 자료 기준이며 향후 변동될 수 있습니다.",
+      "마감재·조경·단지 시설은 인허가와 설계 변경에 따라, 주변 개발계획(AI 집적단지, 지하철 2호선, 상무~첨단 도로 등)은 관계기관 사정에 따라 변경·취소될 수 있습니다. 계약 전 입주자모집공고를 확인하세요.",
+    ],
   },
 };
 
