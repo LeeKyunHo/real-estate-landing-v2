@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import Home from './Home.jsx'
+import Privacy from './Privacy.jsx'
 import { findProject } from './projects/index.js'
 
 const root = document.documentElement
@@ -12,6 +13,8 @@ const site = findProject(pageId)
 let page
 if (pageId === 'home') {
   page = <Home />
+} else if (pageId === 'privacy') {
+  page = <Privacy />
 } else if (site?.status === 'open') {
   for (const [name, value] of Object.entries(site.theme || {})) {
     root.style.setProperty(name, value)

@@ -78,6 +78,9 @@ export default function Home({ isNotice = false, endedName }) {
             </span>
           ))}
         </p>
+        <a href="/privacy/" className="privacy-link">
+          개인정보처리방침
+        </a>
       </footer>
     </div>
   );

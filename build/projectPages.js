@@ -2,9 +2,11 @@
   index.html 하나로 현장별 페이지를 만드는 Vite 플러그인
   - /            현장 목록
   - /<현장 id>/   현장 페이지 (종료된 현장은 종료 안내)
+  - /privacy/    개인정보처리방침
   - /404.html    삭제되었거나 없는 주소
 */
 import { SITE_NAME, SITE_URL } from "../src/projects/common.js";
+import { missingPrivacyInfo } from "../src/privacyInfo.js";
 import { findProject, openProjects, projects } from "../src/projects/index.js";
 import { validateProjects } from "./validateProjects.js";
 
@@ -31,6 +33,15 @@ function projectPage(project) {
     title: `${project.name} 분양 안내 종료 | ${SITE_NAME}`,
     description: "분양 안내가 종료된 현장입니다.",
     noindex: true,
+  };
+}
+
+function privacyPage() {
+  return {
+    page: "privacy",
+    url: "/privacy/",
+    title: `개인정보처리방침 | ${SITE_NAME}`,
+    description: `${SITE_NAME} 방문예약 개인정보처리방침`,
   };
 }
 
@@ -72,6 +83,10 @@ export default function projectPages() {
     configResolved(config) {
       isBuild = config.command === "build";
       validateProjects(projects, config.publicDir);
+      // 확인되지 않은 값이 있는 개인정보처리방침이 공개되지 않게 Vercel 배포를 멈춥니다.
+      if (isBuild && process.env.VERCEL && missingPrivacyInfo.length) {
+        throw new Error(`src/privacyInfo.js에 빈 값이 있습니다: ${missingPrivacyInfo.join(", ")}`);
+      }
     },
 
     // 개발 서버: 요청한 주소에 맞는 페이지를 보여줍니다.
@@ -79,6 +94,7 @@ export default function projectPages() {
       if (isBuild) return html;
       const id = originalUrl.split(/[?#]/)[0].split("/").filter(Boolean)[0];
       if (!id || id === "index.html") return render(html, homePage());
+      if (id === "privacy") return render(html, privacyPage());
       const project = findProject(id);
       return render(html, project ? projectPage(project) : notFoundPage());
     },
@@ -99,6 +115,7 @@ export default function projectPages() {
             source: render(template, projectPage(project)),
           });
         }
+        this.emitFile({ type: "asset", fileName: "privacy/index.html", source: render(template, privacyPage()) });
         this.emitFile({ type: "asset", fileName: "404.html", source: render(template, notFoundPage()) });
         index.source = render(template, homePage());
       },

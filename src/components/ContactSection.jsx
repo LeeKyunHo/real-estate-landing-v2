@@ -306,6 +306,11 @@ export default function ContactSection() {
                   </p>
                 </div>
               )}
+
+              {/* 입력 중인 내용이 사라지지 않도록 새 탭에서 엽니다. */}
+              <a href="/privacy/" target="_blank" rel="noopener noreferrer" className="privacy-link">
+                개인정보처리방침 전체 보기
+              </a>
             </div>
 
             {/* 제출 버튼 */}

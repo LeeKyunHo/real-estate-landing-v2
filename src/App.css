@@ -2553,3 +2553,42 @@ section[id] {
   order: -1;
   margin-top: 0 !important;
 }
+
+/* 개인정보처리방침 */
+.privacy-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--color-text-sub);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-page {
+  max-width: 760px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.privacy-page h2 {
+  margin: 32px 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.privacy-page p {
+  margin: 8px 0;
+}
+
+.privacy-page ul {
+  margin: 8px 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.privacy-page__missing {
+  padding: 1px 6px;
+  background: #ffe08a;
+}

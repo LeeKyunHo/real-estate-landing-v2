@@ -24,6 +24,9 @@ export default function Footer() {
             </span>
           ))}
         </p>
+        <a href="/privacy/" className="privacy-link">
+          개인정보처리방침
+        </a>
       </div>
     </footer>
   );

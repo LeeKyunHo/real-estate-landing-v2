@@ -2,7 +2,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-const RESERVED_IDS = ["api", "assets", "images", "videos"];
+const RESERVED_IDS = ["ads", "api", "assets", "images", "privacy", "videos"];
 const SECTION_TYPES = ["overview", "images", "cards", "tabs", "video"];
 const REQUIRED = {
   open: [
@@ -47,7 +47,7 @@ export function validateProjects(projects, publicDir) {
     const fail = (message) => errors.push(`[${id}] ${message}`);
 
     if (!/^[a-z0-9-]+$/.test(id || "") || RESERVED_IDS.includes(id)) {
-      fail("id는 영문 소문자, 숫자, -만 쓸 수 있고 api/assets/images/videos는 쓸 수 없습니다.");
+      fail("id는 영문 소문자, 숫자, -만 쓸 수 있고 ads/api/assets/images/privacy/videos는 쓸 수 없습니다.");
     }
     if (ids.has(id)) fail("id가 다른 현장과 겹칩니다.");
     ids.add(id);
