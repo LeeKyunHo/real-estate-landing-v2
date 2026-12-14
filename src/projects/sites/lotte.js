@@ -57,7 +57,7 @@ const site = {
       imagePath: "/images/lotte/event/gift.jpg",
     },
     imagePath: "/images/lotte/hero.jpg",
-    note: "발코니 무상은 일부 한정 세대에 적용되며, 이자 절감액은 대출 조건에 따라 달라질 수 있습니다. 세대별 혜택은 담당자 상담으로 안내해 드리며, 혜택은 변경·조기 종료될 수 있습니다.",
+    note: "발코니 무상은 일부 한정 세대에 적용되며, 혜택은 조건에 따라 다르고 변경·조기 종료될 수 있습니다. 자세한 내용은 문의해 주세요.",
   },
   header: { logoText: "중앙공원 롯데캐슬", logoSub: "시그니처 2,772세대" },
 

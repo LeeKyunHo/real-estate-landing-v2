@@ -56,7 +56,7 @@ const champions = {
     script: "Gwangju Champions City",
     logoSmall: "ALL NEW",
     logoLines: ["CHAMPIONS", "CITY"],
-    eyebrow: "광주 최초 미래복합도시",
+    eyebrow: "주거·쇼핑·문화 복합도시",
     headline: "광주의 중심에",
     headlineAccent: "도시의 미래",
     headlineTail: "를 짓다",
@@ -87,7 +87,7 @@ const champions = {
       sectionId: "overview",
       engTitle: "BUSINESS OVERVIEW",
       sectionTitle: "사업안내",
-      headline: "주거·쇼핑·문화·교육이 한곳에\n광주 최초 복합용도개발(MXD)",
+      headline: "주거·쇼핑·문화·교육이 한곳에\n함께 계획된 복합용도개발(MXD)",
       imagePath: `${IMG}/tower.jpg`,
       imageAlt: "올 뉴 챔피언스시티 1차 투시도",
       specs: [

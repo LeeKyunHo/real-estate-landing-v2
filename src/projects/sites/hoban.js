@@ -8,9 +8,9 @@ import { defaultContact } from "../common.js";
 const heroContent = {
   eyebrow: "첨단3지구 호반써밋 A7BL · A8BL",
   headlineAccent: "평당 1,500만 원대",
-  headlineSub: "광주 마지막 분양가 상한제 아파트",
+  headlineSub: "분양가 상한제가 적용되는 첨단3지구 아파트",
   ribbons: [
-    "삼성전자·앰코 3조 2,400억 투자 수혜",
+    "삼성전자·앰코 3조 2,400억 투자 추진",
     "지금 바로 계약 가능",
   ],
   footnote: "（7BL 356세대 · 8BL 449세대 총 805세대 선착순 방문예약）",
@@ -41,23 +41,23 @@ const locationContent = {
   sectionId: "location",
   engTitle: "LOCATION & VISION",
   sectionTitle: "입지환경",
-  headlineLine1: "삼성전자·앰코 3조 투자와 AI 집적단지",
-  headlineHighlight: "광주의 미래가 모이는 첨단3지구 핵심 입지",
+  headlineLine1: "산업과 주거가 함께 계획된",
+  headlineHighlight: "첨단3지구에 들어서는 호반써밋",
   sectionDescription:
-    "광역 도로망과 지하철 2호선(예정), AI 영재고와 의료 클러스터까지 갖춘 자족형 첨단 신도시입니다.",
+    "지하철 2호선, AI 영재고, 의료시설 등은 계획 또는 추진 단계이며 관계기관 사정에 따라 변경·지연될 수 있습니다.",
   items: [
     {
       title: "첨단3지구 입지 브로슈어",
-      highlight: "마지막 분양가 상한제",
+      highlight: "분양가 상한제 적용",
       description:
         "7BL(84㎡) · 8BL(117·135㎡) 핵심 입지와 주변 산업·교육·생활 인프라를 한눈에 확인하세요.",
       imagePath: "/images/hoban/location/location-brochure.jpg",
     },
     {
       title: "위성 입지 & 광역 접근성",
-      highlight: "상무~첨단산단 직결",
+      highlight: "상무~첨단산단 도로 계획",
       description:
-        "상무지구~첨단산단 도로 개설 및 지하철 2호선(예정)으로 더욱 빨라지는 쾌속 교통망을 누립니다.",
+        "상무지구~첨단산단 도로와 지하철 2호선이 계획되어 있습니다. 개통 일정은 변경될 수 있습니다.",
       imagePath: "/images/hoban/location/satellite-map.jpg",
     },
     {
@@ -68,11 +68,11 @@ const locationContent = {
       imagePath: "/images/hoban/location/traffic-plan.jpg",
     },
     {
-      title: "삼성전자·앰코 3조 2,400억 투자 수혜",
-      highlight: "직주근접 배후수요",
+      title: "삼성전자·앰코 3조 2,400억 투자 추진",
+      highlight: "언론 보도 기준",
       layout: "compact",
       description:
-        "대기업 및 글로벌 반도체·공조 산업 대규모 투자로 첨단3지구 일대의 탄탄한 직주근접 배후 수요가 기대됩니다.",
+        "첨단지구 일대에 반도체·공조 산업 투자가 추진되고 있습니다. 투자 규모와 일정은 변경될 수 있습니다.",
       imagePath: "/images/hoban/location/samsung-amkor-news.jpg",
       newsItems: [
         {
@@ -101,43 +101,36 @@ const locationContent = {
 /* 3. 프리미엄 (#premium) - 2열 포토 카드 그리드 */
 const premiumContent = {
   sectionId: "premium",
-  engTitle: "PREMIUM 6",
+  engTitle: "PREMIUM",
   sectionTitle: "프리미엄",
-  headline: "합리적 분양가부터 미래가치까지\n호반써밋만의 확실한 프리미엄",
+  headline: "분양가 상한제 적용 단지와\n주변 생활 인프라 계획",
   items: [
     {
       badge: "PRICE",
       title: "광주 신축 대비 평당 1,500만 원대",
       emphasis: "평당 1,500만 원대 합리적 분양가",
-      description: "광주 주요 신축(1,714~2,800만 원대) 대비 부담을 낮춘 분양가 상한제 단지입니다.",
+      description: "분양가 상한제가 적용됩니다. 광주 주요 신축은 1,714~2,800만 원대이며, 타입·층별 분양가는 상담으로 안내해 드립니다.",
       imagePath: "/images/hoban/premium/price-compare.jpg",
-    },
-    {
-      badge: "VALUE",
-      title: "분양가 상한제 공공택지 프리미엄",
-      emphasis: "검증된 시세차익 기대감",
-      description: "공공택지 분양가 상한제와 1군 브랜드가 만나 높은 희소가치를 자랑합니다.",
-      imagePath: "/images/hoban/premium/godeok-chart.jpg",
     },
     {
       badge: "SMART CITY",
       title: "스마트 신도시 프리미엄 8",
-      emphasis: "직주근접 · 학세권 · 에코 인프라",
-      description: "초·중·고 예정 학세권과 중심상업지구, 쾌적한 공원 인프라를 도보로 누립니다.",
+      emphasis: "학교 · 상업지구 · 공원 계획",
+      description: "초·중·고와 중심상업지구, 공원이 함께 계획되어 있습니다. 계획은 변경될 수 있습니다.",
       imagePath: "/images/hoban/premium/premium-8.jpg",
     },
     {
       badge: "INFRA",
       title: "AI 영재고(665억) & 심뇌혈관센터(769억)",
-      emphasis: "국책 교육·의료 인프라 집중",
-      description: "GIST 부설 AI 영재고와 국립심뇌혈관센터 조성으로 미래 가치가 높아집니다.",
+      emphasis: "교육·의료시설 조성 추진",
+      description: "GIST 부설 AI 영재고와 국립심뇌혈관센터 조성이 추진되고 있습니다.",
       imagePath: "/images/hoban/location/ai-school-medical.jpg",
     },
     {
       badge: "AI HUB",
       title: "6,200억 규모 국가 AI 집적단지",
-      emphasis: "대한민국 AI 중심도시 성장",
-      description: "국가 AI 데이터센터와 연구개발 인프라가 모이는 첨단 산업 벨트의 중심입니다.",
+      emphasis: "AI 산업 인프라 조성 추진",
+      description: "국가 AI 데이터센터와 연구개발 인프라가 함께 계획된 지역입니다.",
       imagePath: "/images/hoban/location/ai-cluster-news.jpg",
     },
   ],
@@ -168,7 +161,7 @@ const blockTabContent = {
       id: "block8",
       label: "8BL · 117·135㎡ (449세대)",
       shortLabel: "8BL (117·135㎡)",
-      badge: "총 449세대 · 중대형 희소가치",
+      badge: "총 449세대 · 중대형",
       accentColor: "#a8644b",
       summary: [
         { title: "공급 타입", value: "117A (221) / 117B (77) / 135 (151세대)" },

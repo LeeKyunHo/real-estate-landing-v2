@@ -26,6 +26,7 @@ export default function VideoSection(content) {
             </figure>
           ))}
         </div>
+        {content.note && <p className="video-note">{content.note}</p>}
       </div>
     </section>
   );

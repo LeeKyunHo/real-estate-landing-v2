@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useSite } from "../projects/SiteContext";
+import { privacyInfo } from "../privacyInfo";
 
 /*
   방문예약 / 상담신청 섹션 (diling.kr/jeil-a6 벤치마킹)
@@ -302,7 +303,7 @@ export default function ContactSection() {
                     <strong>2. 수집 목적:</strong> {projectName} 모델하우스 방문예약 접수 및 분양 상담 안내
                   </p>
                   <p>
-                    <strong>3. 보유 기간:</strong> 상담 및 분양 안내 완료 후 지체 없이 파기 (관계 법령에 따름)
+                    <strong>3. 보유 기간:</strong> {privacyInfo.retention}
                   </p>
                 </div>
               )}

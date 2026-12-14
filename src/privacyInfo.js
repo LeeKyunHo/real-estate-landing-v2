@@ -6,11 +6,13 @@
 import { defaultContact } from "./projects/common.js";
 
 export const privacyInfo = {
-  operator: null, // 개인정보를 처리하는 운영자(상호 또는 성명)
-  officer: null, // 개인정보 보호책임자 성명(직책)
-  retention: null, // 예약 정보 보관 기간. 예약 폼의 "보유 기간" 문구와 같아야 합니다.
-  thirdParty: null, // 제3자 제공 여부. 제공하면 받는 곳·항목·목적·보관 기간
-  effectiveDate: null, // 시행일
+  operator: defaultContact.manager, // 개인정보를 처리하는 운영자(상호 또는 성명)
+  officer: defaultContact.manager, // 개인정보 보호책임자 성명(직책)
+  // 예약 정보 보관 기간. 예약 폼의 "보유 기간"에도 같은 문구가 나옵니다.
+  retention: "상담이 끝나거나 계약이 성사되지 않으면 담당자가 지체 없이 삭제합니다.",
+  // 제3자 제공 여부. 제공하게 되면 받는 곳·항목·목적·보관 기간을 적습니다.
+  thirdParty: "예약자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 따라 제출 의무가 있는 경우는 예외로 합니다.",
+  effectiveDate: "2026년 12월 14일",
   phone: defaultContact.phone,
   phoneHref: defaultContact.phoneHref,
 };
