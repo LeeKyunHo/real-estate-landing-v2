@@ -117,6 +117,9 @@ export default function ContactSection() {
       }
 
       setIsCompleteOpen(true);
+
+      // 메타 픽셀: 예약 전송이 성공했을 때만 Lead를 보냅니다. (광고 차단 등으로 fbq가 없으면 건너뜀)
+      if (typeof window.fbq === "function") window.fbq("track", "Lead");
     } catch (error) {
       console.error("예약 전송 오류:", error);
       alert(error.message || "예약 전송에 실패했습니다. 잠시 후 다시 시도해주세요.");
