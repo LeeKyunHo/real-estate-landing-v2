@@ -2491,6 +2491,7 @@ section[id] {
 .evt__gift-img {
   display: block;
   width: calc(100% + 36px);
+  max-width: none;
   margin: 14px -18px -18px;
   aspect-ratio: 940 / 630;
   object-fit: cover;

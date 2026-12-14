@@ -44,14 +44,7 @@ const site = {
     ],
     giftImage: "/images/pungkyungchae/event/gift.jpg",
     giftAlt: "3단 우산과 타월세트",
-    festa: {
-      brand: "풍경채.",
-      title: "NEW BEGINNING FESTA",
-      meta: "대상: 제일풍경채 견본주택 방문고객 · 추첨: 12월 13일(일) 15:00",
-      prizes: ["삼성 드럼 세탁기", "LG 코드제로 로봇청소기", "테팔 매직핸즈 인덕션 5종", "매직셰프 에어프라이어", "락앤락 비스프리 5p"],
-      note: "응모권은 견본주택 방문 시 작성하실 수 있습니다.",
-    },
-    note: "사은품은 준비 수량 소진 시 조기 종료되며, 경품 구성은 현장 사정에 따라 변경될 수 있습니다.",
+    note: "사은품은 준비 수량 소진 시 조기 종료되며, 사은품 구성은 현장 사정에 따라 변경될 수 있습니다.",
   },
   header: { logoText: "제일풍경채 A6BL", logoSub: "첨단3지구 638세대" },
 
