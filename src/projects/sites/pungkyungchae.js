@@ -34,17 +34,19 @@ const site = {
   contact: defaultContact,
 
   popup: {
-    variant: "event",
-    kicker: "방문고객",
-    title: "선착순 이벤트",
-    rows: [
-      { iconPath: "/images/pungkyungchae/event/icon-calendar.png", label: "기간", value: "2026.12.11(금) ~ 소진 시까지" },
-      { iconPath: "/images/pungkyungchae/event/icon-people.png", label: "대상", value: "방문예약 접수 후 방문고객 (선착순 50팀)" },
-      { iconPath: "/images/pungkyungchae/event/icon-gift.png", label: "혜택", value: "3단 우산 + 타월세트", gold: true },
+    variant: "banner",
+    title: "제일풍경채 첨단3지구 A6BL 이벤트",
+    banners: [
+      {
+        src: "/images/pungkyungchae/event/lottery.webp",
+        alt: "제일풍경채 첨단3지구 A6BL 선착순 추첨 이벤트. 1등 갤럭시 폴드8, 2등 닌텐도 스위치2, 3등 스텐리 텀블러, 4등 락앤락 선물 세트, 5등 과자. 아이와 동반 시 레고 또는 인형 지급. 이미지는 실제와 다를 수 있으며 상품 컬러, 품목 등은 진행상황에 따라 변경될 수 있습니다.",
+      },
+      {
+        src: "/images/pungkyungchae/event/xmas.webp",
+        alt: "제일풍경채 첨단3지구 A6BL 크리스마스 이벤트. 아이와 동반 시 레고 또는 인형 선착순 지급.",
+      },
     ],
-    giftImage: "/images/pungkyungchae/event/gift.jpg",
-    giftAlt: "3단 우산과 타월세트",
-    note: "사은품은 소진 시 종료되며 구성은 변경될 수 있습니다. 자세한 내용은 문의해 주세요.",
+    note: "자세한 내용은 문의해 주세요.",
   },
   header: { logoText: "제일풍경채 A6BL", logoSub: "첨단3지구 638세대" },
 

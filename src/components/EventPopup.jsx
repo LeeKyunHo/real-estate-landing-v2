@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useSite } from "../projects/SiteContext";
 import { scrollToSection } from "../utils/scroll";
 
@@ -18,6 +18,43 @@ function PopupShell({ className = "", label, onClose, onHideToday, children }) {
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* 세로로 긴 배너: 좌우로 넘기고, 배너 안에서 위아래로 내려 봅니다. */
+function BannerSlides({ banners }) {
+  const trackRef = useRef(null);
+  const [current, setCurrent] = useState(0);
+
+  const goTo = (index) => {
+    const track = trackRef.current;
+    track.scrollTo({ left: track.clientWidth * index, behavior: "smooth" });
+  };
+
+  const onScroll = (e) => {
+    const { scrollLeft, clientWidth } = e.currentTarget;
+    if (clientWidth) setCurrent(Math.round(scrollLeft / clientWidth));
+  };
+
+  return (
+    <div className="bnr__view">
+      <div className="bnr__track" ref={trackRef} onScroll={onScroll}>
+        {banners.map((b, i) => (
+          <div key={b.src} className="bnr__slide" tabIndex={0} role="group" aria-label={`배너 ${i + 1} / ${banners.length}`}>
+            <img src={b.src} alt={b.alt} width="596" height="1800" />
+          </div>
+        ))}
+      </div>
+      {current > 0 && (
+        <button type="button" className="bnr__arrow bnr__arrow--prev" onClick={() => goTo(current - 1)} aria-label="이전 배너">‹</button>
+      )}
+      {current < banners.length - 1 && (
+        <button type="button" className="bnr__arrow bnr__arrow--next" onClick={() => goTo(current + 1)} aria-label="다음 배너">›</button>
+      )}
+      {banners.length > 1 && (
+        <span className="bnr__count" aria-hidden="true">{current + 1} / {banners.length}</span>
+      )}
     </div>
   );
 }
@@ -56,6 +93,25 @@ export default function EventPopup() {
   };
 
   const shell = { onClose: closePopup, onHideToday: hideToday };
+
+  if (popup.variant === "banner") {
+    return (
+      <PopupShell className="bnr" label={popup.title} {...shell}>
+        <BannerSlides banners={popup.banners} />
+        <div className="bnr__foot">
+          {popup.note && <p className="bnr__note">{popup.note}</p>}
+          <div className="bnr__actions">
+            <button type="button" className="bnr__reserve" onClick={goReserve}>
+              방문예약 신청
+            </button>
+            <a href={contact.phoneHref} className="bnr__call">
+              전화문의
+            </a>
+          </div>
+        </div>
+      </PopupShell>
+    );
+  }
 
   if (popup.variant === "brand") {
     return (
