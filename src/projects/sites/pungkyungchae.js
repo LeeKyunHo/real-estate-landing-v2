@@ -17,14 +17,14 @@ const site = {
   name: "첨단3지구 제일풍경채 A6BL",
 
   meta: {
-    title: "첨단3지구 제일풍경채 A6BL | 모델하우스 방문예약",
+    title: "첨단3지구 제일풍경채 A6BL | 전남광주통합특별시 모델하우스 방문예약",
     description:
-      "광주 북구 월출동 첨단3지구 제일풍경채 A6BL · 지하 1층~지상 20층 638세대 · 전용 84·115·129㎡ · 1차 계약금 1,000만 원 · 방문예약 상담",
+      "전남광주통합특별시 북구 월출동 첨단3지구 제일풍경채 A6BL · 지하 1층~지상 20층 638세대 · 전용 84·115·129㎡ · 1차 계약금 1,000만 원 · 방문예약 상담",
     image: `${IMG}/og.jpg`,
   },
 
   card: {
-    location: "광주 북구 월출동 · 첨단3지구",
+    location: "전남광주통합특별시 북구 월출동 · 첨단3지구",
     highlight: "1차 계약금 1,000만 원",
     note: "계약금 5% 중 1차분",
     facts: ["638세대", "최고 20층", "전용 84~129㎡"],
@@ -34,19 +34,18 @@ const site = {
   contact: defaultContact,
 
   popup: {
-    variant: "banner",
-    title: "제일풍경채 첨단3지구 A6BL 이벤트",
-    banners: [
-      {
-        src: "/images/pungkyungchae/event/lottery.webp",
-        alt: "제일풍경채 첨단3지구 A6BL 선착순 추첨 이벤트. 1등 갤럭시 폴드8, 2등 닌텐도 스위치2, 3등 스텐리 텀블러, 4등 락앤락 선물 세트, 5등 과자. 아이와 동반 시 레고 또는 인형 지급. 이미지는 실제와 다를 수 있으며 상품 컬러, 품목 등은 진행상황에 따라 변경될 수 있습니다.",
-      },
-      {
-        src: "/images/pungkyungchae/event/xmas.webp",
-        alt: "제일풍경채 첨단3지구 A6BL 크리스마스 이벤트. 아이와 동반 시 레고 또는 인형 선착순 지급.",
-      },
+    variant: "event",
+    place: "전남광주통합특별시 첨단3지구 견본주택 이벤트",
+    kicker: "방문고객",
+    title: "선착순 이벤트",
+    rows: [
+      { iconPath: "/images/pungkyungchae/event/icon-calendar.png", label: "기간", value: "2026.12.11(금) ~ 소진 시까지" },
+      { iconPath: "/images/pungkyungchae/event/icon-people.png", label: "대상", value: "방문예약 접수 후 방문고객 (선착순 50팀)" },
+      { iconPath: "/images/pungkyungchae/event/icon-gift.png", label: "혜택", value: "3단 우산 + 타월세트", gold: true },
     ],
-    note: "자세한 내용은 문의해 주세요.",
+    giftImage: "/images/pungkyungchae/event/gift.jpg",
+    giftAlt: "3단 우산과 타월세트",
+    note: "사은품은 소진 시 종료되며 구성은 변경될 수 있습니다. 자세한 내용은 문의해 주세요.",
   },
   header: { logoText: "제일풍경채 A6BL", logoSub: "첨단3지구 638세대" },
 

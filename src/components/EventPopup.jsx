@@ -97,6 +97,7 @@ export default function EventPopup() {
   if (popup.variant === "banner") {
     return (
       <PopupShell className="bnr" label={popup.title} {...shell}>
+        {popup.place && <p className="popup__place">{popup.place}</p>}
         <BannerSlides banners={popup.banners} />
         <div className="bnr__foot">
           {popup.note && <p className="bnr__note">{popup.note}</p>}
@@ -176,6 +177,7 @@ export default function EventPopup() {
   if (popup.variant === "event") {
     return (
       <PopupShell className="evt" label={popup.title} {...shell}>
+        {popup.place && <p className="popup__place">{popup.place}</p>}
         <div className="evt__top">
           <p className="evt__kicker">{popup.kicker}</p>
           <p className="evt__title">{popup.title}</p>

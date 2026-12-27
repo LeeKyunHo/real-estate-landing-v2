@@ -180,14 +180,14 @@ const hoban = {
   name: "호반써밋 첨단3지구",
 
   meta: {
-    title: "호반써밋 첨단3지구 | 모델하우스 방문예약",
+    title: "호반써밋 첨단3지구 | 전남광주통합특별시 모델하우스 방문예약",
     description:
-      "광주 호반써밋 첨단3지구 모델하우스 방문예약 · 평당 1,500만 원대 분양가 상한제 · 7BL/8BL 805세대 안내",
+      "전남광주통합특별시 호반써밋 첨단3지구 모델하우스 방문예약 · 평당 1,500만 원대 분양가 상한제 · 7BL/8BL 805세대 안내",
     image: "/images/hoban/hero/hero-main.jpg",
   },
 
   card: {
-    location: "광주 첨단3지구 A7BL · A8BL",
+    location: "전남광주통합특별시 첨단3지구 A7BL · A8BL",
     highlight: "평당 1,500만 원대",
     note: "분양가 상한제 적용",
     facts: ["805세대", "전용 84~135㎡"],
@@ -217,19 +217,26 @@ const hoban = {
   ],
 
   popup: {
-    variant: "banner",
-    title: "호반써밋 첨단3지구 이벤트",
-    banners: [
-      {
-        src: "/images/hoban/event/lottery.webp",
-        alt: "호반써밋 첨단3지구 선착순 추첨 이벤트. 1등 갤럭시 폴드8, 2등 닌텐도 스위치2, 3등 스텐리 텀블러, 4등 락앤락 선물 세트, 5등 과자. 아이와 동반 시 레고 또는 인형 지급. 이미지는 실제와 다를 수 있으며 상품 컬러, 품목 등은 진행상황에 따라 변경될 수 있습니다.",
-      },
-      {
-        src: "/images/hoban/event/xmas.webp",
-        alt: "호반써밋 첨단3지구 크리스마스 이벤트. 아이와 동반 시 레고 또는 인형 선착순 지급.",
-      },
-    ],
-    note: "자세한 내용은 문의해 주세요.",
+    variant: "brand",
+    imagePath: "/images/hoban/hero/hero-main.jpg",
+    script: "Hoban Summit Cheomdan",
+    logoIcon: false,
+    logoSmall: "HOBAN",
+    logoLines: ["SUMMIT"],
+    eyebrow: "전남광주통합특별시 첨단3지구 A7BL · A8BL",
+    headline: "AI 도시 첨단3지구",
+    headlineAccent: "호반써밋",
+    headlineTail: " 805세대",
+    sub: "분양가 상한제 적용 · 지금 바로 계약 가능",
+    subLead: "호반써밋 첨단3지구",
+    subStrong: "7BL · 8BL",
+    offer: {
+      label: "평당 분양가",
+      amount: "1,500만 원대",
+      note: "분양가 상한제 적용 · 블록·타입·층별 분양가는 상담 시 안내해 드립니다.",
+    },
+    chips: ["전용 84~135㎡", "총 11개동", "북구 첨단3지구"],
+    note: "이미지는 CG로 실제와 다를 수 있으며, 주변 개발계획은 관계기관 사정에 따라 변경될 수 있습니다.",
   },
 
 

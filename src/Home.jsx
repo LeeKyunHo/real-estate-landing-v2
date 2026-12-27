@@ -7,7 +7,7 @@ export default function Home({ isNotice = false, endedName }) {
   const credits = [...new Set(openProjects.map(({ card }) => card.credit).filter(Boolean))];
   const hasProjects = openProjects.length > 0;
 
-  let title = "광주 분양 현장 안내";
+  let title = "전남광주통합특별시 분양 현장";
   let lead = "관심 있는 현장을 선택해 정보를 확인하고 방문을 예약하세요.";
   if (endedName) {
     title = `${endedName} 분양 안내가 종료되었습니다`;

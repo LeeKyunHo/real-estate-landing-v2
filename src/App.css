@@ -1760,8 +1760,10 @@ section[id] {
 }
 
 .home-card__location {
-  color: var(--color-text-muted);
-  font-size: 14px;
+  color: var(--color-navy);
+  font-size: 15px;
+  font-weight: 700;
+  word-break: keep-all;
 }
 
 .home-card__name {
@@ -2880,6 +2882,21 @@ section[id] {
   flex: 1 1 auto;
   padding: 0;
   overflow: hidden;
+}
+
+/* 이벤트 장소 줄: 오른쪽은 닫기 버튼 자리 */
+.popup .popup__place {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 54px 8px 16px;
+  background: var(--color-navy);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  text-wrap: balance;
 }
 
 .popup__scroll > .bnr__view {

@@ -18,8 +18,8 @@ function homePage() {
   return {
     page: "home",
     url: "/",
-    title: `${SITE_NAME} | 분양 현장 안내 · 방문예약`,
-    description: `광주 분양 현장을 한곳에서 확인하세요. ${names}`.trim(),
+    title: `전남광주통합특별시 분양 현장 안내 · 방문예약 | ${SITE_NAME}`,
+    description: `전남광주통합특별시 분양 현장을 한곳에서 확인하세요. ${names}`.trim(),
     image: openProjects[0]?.meta.image,
   };
 }
