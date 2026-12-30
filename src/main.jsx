@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import App from './App.jsx'
 import Home from './Home.jsx'
@@ -24,4 +25,9 @@ if (pageId === 'home') {
   page = <Home endedName={site?.name} isNotice />
 }
 
-createRoot(document.getElementById('root')).render(<StrictMode>{page}</StrictMode>)
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    {page}
+    <Analytics />
+  </StrictMode>,
+)
