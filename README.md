@@ -1,203 +1,74 @@
-# Model House Reservation Landing Page (v2)
+# 분양 현장 방문예약 랜딩페이지
 
-부동산 모델하우스 방문 예약을 위한 랜딩페이지 웹 애플리케이션입니다.
-단순 정보 제공을 넘어서 **사용자 전환(카카오 상담 / 방문예약)**을 중심으로 구조를 개선한 버전입니다.
+여러 부동산 분양 현장을 **설정 파일 하나씩**으로 관리하고, 방문예약을 메일로 받는 랜딩페이지입니다.
+메타 광고로 들어온 방문자가 현장 정보를 보고 바로 전화, 카카오톡, 방문예약으로 이어지도록 만들었습니다.
 
----
-
-## 📌 Table of Contents
-
-* [Demo](#demo)
-* [Screenshot](#screenshot)
-* [Features](#features)
-* [Tech Stack](#tech-stack)
-* [Key Improvements (v2)](#key-improvements-v2)
-* [Architecture](#architecture)
-* [Trouble Shooting](#trouble-shooting)
-* [What I Learned](#what-i-learned)
-* [Current Status](#current-status)
-* [Future Improvements](#future-improvements)
-
----
-
-## Demo
-
-Live Demo
-https://gj-modelhouse.kro.kr/
-
----
-
-## Screenshot
+**Live** : https://gj-modelhouse.kro.kr/
 
 <img width="356" height="804" alt="image" src="https://github.com/user-attachments/assets/ba2265a0-041a-4325-9a20-2c1d295e5976" />
 <img width="361" height="805" alt="image" src="https://github.com/user-attachments/assets/416d8b06-75a2-49c0-b6d7-f6c2205ac221" />
 <img width="359" height="805" alt="image" src="https://github.com/user-attachments/assets/56d1e7ff-9cc2-4a53-93dc-a40d4e861b1e" />
 
+## 주요 기능
 
----
+- **현장별 페이지** : `/<현장 id>/` 주소마다 별도 페이지, 종료된 현장은 종료 안내로 전환
+- **방문예약 API** : 서버리스 함수에서 입력값을 검사하고 담당자에게 메일 발송
+- **전환 유도** : 하단 고정 버튼, 이벤트 팝업("오늘 하루 보지 않기")
+- **광고 측정** : Meta Pixel의 PageView, 예약 성공 시에만 Lead 전송
+- **방문 통계** : Vercel Web Analytics, 개인정보처리방침 페이지 제공
 
-## Features
+## 구조
 
-### 1. 방문 예약 기능
-
-* 사용자 입력 기반 방문 예약 폼 제공
-* 예약 완료 시 안내 모달 표시
-
-### 2. 카카오톡 상담 연동
-
-* 오픈채팅 링크 연결
-* CTA 및 팝업을 통한 상담 유도
-
-### 3. 반응형 UI
-
-* 모바일 / 데스크탑 대응
-* 주요 전환 요소는 모바일 중심 설계
-
----
-
-## Tech Stack
-
-* React (Vite)
-* CSS (Vanilla)
-* Vercel (Deployment)
-
----
-
-## Key Improvements (v2)
-
-### 1. 하단 고정 CTA (전환 버튼)
-
-* 전화 / 카카오톡 / 방문예약 3단 구조
-* `position: fixed` 기반 항상 노출
-* 모바일 UX 기준 설계 → 데스크탑까지 확장
-
-👉 사용자 행동을 강제하지 않고 자연스럽게 유도
-
----
-
-### 2. 이벤트 팝업 (전환 유도 장치)
-
-* 최초 방문 시 팝업 노출
-* 카카오톡 상담으로 유도
-* 조건부 보상 구조 적용
-
-```
-"팝업 보고 왔어요" 입력 시 스타벅스 쿠폰 제공
+```mermaid
+flowchart LR
+    S[현장 설정 파일] --> V[빌드 시 검사]
+    V --> P[현장별 HTML 생성]
+    P --> D[Vercel 배포]
+    D --> U[방문자]
+    U --> A[예약 API]
+    A --> M[담당자 메일]
 ```
 
-#### UX 개선
-
-* “닫기” vs “오늘 하루 보지 않기” 버튼 분리
-* localStorage 기반 24시간 노출 제어
-
-👉 단순 광고가 아닌 **필터링된 유입 구조 설계**
-
----
-
-### 3. 스크롤 UX 개선
-
-* 하단 CTA와 히어로 화살표 충돌 문제 해결
-* CTA 높이 고려한 위치 보정
-
-```css
-bottom: calc(CTA 높이 + 기존 여백)
+```text
+api/reservation.js          방문예약 API (Resend)
+build/projectPages.js       현장별 페이지를 만드는 Vite 플러그인
+build/validateProjects.js   현장 자료 검사
+src/projects/sites/         현장별 설정 (_template.js 참고)
+src/components/             화면 구성 요소
 ```
 
----
+## 만들면서 신경 쓴 것
 
-### 4. 콘텐츠 구조 확장
+**현장이 늘 때마다 화면 코드를 고치는 문제**
+현장 내용과 섹션 순서를 설정 파일로 분리했습니다. 새 현장은 양식을 복사해 채우고 목록에 등록합니다.
 
-* 입지환경: 이미지 2 → 3개 확장
-* 평면안내: 2 → 4개 확장
+**잘못된 자료가 배포되는 문제**
+빌드할 때 필수 항목, 현장 id 중복, 사진·영상 파일 존재 여부를 검사하고 문제가 있으면 빌드를 멈춥니다.
+Windows에서는 통과하지만 배포 서버에서 깨지는 파일 이름 대소문자 차이도 확인합니다.
 
-👉 데이터 기반 렌더링 구조 유지 (map 활용)
+**광고 링크와 공유 미리보기**
+현장마다 제목, 설명, 대표 이미지(Open Graph)를 가진 HTML을 따로 만듭니다.
 
----
+**개인정보**
+개인정보처리방침에 빈 값이 있으면 Vercel 배포가 멈춥니다. 예약 메일에 넣는 입력값은 HTML 이스케이프합니다.
 
-### 5. Git & 배포 구조 개선
+## 실행
 
-* v1 / v2 레포 분리
-* Vercel 배포 대상 v2로 전환
-
-👉 이전 버전 보존 + 개선 과정 추적 가능
-
----
-
-## Architecture
-
-```
-App
- ├── Header
- ├── Hero
- ├── ImageSection (입지환경 / 단지안내)
- ├── FloorplanSection
- ├── ContactSection
- ├── Footer
- ├── BottomCTA (고정 전환 버튼)
- └── EventPopup (전환 유도 팝업)
+```bash
+npm install
+npm run dev      # 개발 서버
+npm run build    # 현장 자료 검사 후 빌드
+npm run lint
 ```
 
----
+예약 메일을 보내려면 배포 환경 변수 `RESEND_API_KEY`, `ADMIN_EMAIL`이 필요합니다.
+예약 API는 Vercel 서버리스 함수라서 `npm run dev`만으로는 동작하지 않습니다.
 
-## Trouble Shooting
+## 기술
 
-### 1. 하단 CTA가 모바일에서만 보이던 문제
+React 19 · Vite 7 · CSS · Vercel (Serverless Functions, Web Analytics) · Resend · Meta Pixel
 
-**원인**
+## 앞으로 할 일
 
-* media query 내부에 스타일 정의
-
-**해결**
-
-* `.bottom-cta` 스타일을 global 영역으로 이동
-
----
-
-### 2. CTA가 히어로 요소를 가리는 문제
-
-**원인**
-
-* fixed 요소와 absolute 요소 충돌
-
-**해결**
-
-* scroll indicator 위치 보정
-
----
-
-### 3. 팝업 과다 노출 문제
-
-**원인**
-
-* 상태 저장 없이 매 렌더링 노출
-
-**해결**
-
-* localStorage + timestamp 적용
-
----
-
-## What I Learned
-
-* 단순 UI 구현보다 **전환 구조 설계가 중요**하다는 점
-* localStorage를 활용한 사용자 경험 제어
-* 반응형 UI에서 fixed 요소 처리 방식
-* CTA 위치와 노출 방식이 사용자 행동에 미치는 영향
-
----
-
-## Current Status
-
-* v2 기능 구현 완료
-* 실사용 가능한 랜딩페이지 상태
-
----
-
-## Future Improvements
-
-* 카카오 상담 클릭 이벤트 트래킹
-* 방문예약 → 실제 상담 전환 분석
-* 팝업 A/B 테스트
-* UI/UX 고도화 (애니메이션, 아이콘 추가)
-
----
+- 예약 API에 요청 횟수 제한과 스팸 방지
+- 현장 자료 검사와 예약 API의 자동 테스트, CI 추가
