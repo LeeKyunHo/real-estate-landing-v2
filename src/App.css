@@ -994,6 +994,40 @@ section[id] {
   line-height: 1.5;
 }
 
+/* 방문 시기 설문 */
+.form-label--question {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.timing-list {
+  display: grid;
+  gap: 8px;
+}
+
+.timing-option {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-main);
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.timing-option:hover {
+  border-color: var(--color-primary);
+}
+
+.timing-option--active {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #ffffff;
+}
+
 /* 30분 단위 시간 버튼 그리드 */
 .time-grid-box {
   background: #f9fafb;

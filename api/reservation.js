@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { findProject } from "../src/projects/index.js";
+import { findVisitTiming } from "../src/visitSurvey.js";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -10,9 +11,12 @@ export default async function handler(req, res) {
 
   try {
     // project가 없는 요청은 개편 전 페이지(호반써밋)에서 보낸 예약입니다.
-    const { name, phone, visitDate, visitTime, message, project = "hoban" } = req.body || {};
+    const { name, phone, visitTiming, visitDate, visitTime, message, project = "hoban" } = req.body || {};
 
-    if (!name || !phone || !visitDate || !visitTime) {
+    const timing = findVisitTiming(visitTiming);
+
+    // 설문이 생기기 전에 열어 둔 페이지는 방문 시기 없이 날짜와 시간을 보냅니다.
+    if (!name || !phone || (!timing && (!visitDate || !visitTime))) {
       return res.status(400).json({ message: "필수 입력값이 누락되었습니다." });
     }
 
@@ -28,21 +32,24 @@ export default async function handler(req, res) {
 
     const projectName = site.name;
 
+    const schedule = [visitDate, visitTime].filter(Boolean).join(" ");
+
     const html = `
       <h2>[${projectName}] 모델하우스 방문예약 접수</h2>
 
       <p><strong>현장</strong> : ${projectName}</p>
+      <p><strong>방문 희망 시기</strong> : ${escapeHtml(timing?.label || "-")}</p>
       <p><strong>이름</strong> : ${escapeHtml(name)}</p>
       <p><strong>연락처</strong> : ${escapeHtml(phone)}</p>
-      <p><strong>방문일</strong> : ${escapeHtml(visitDate)}</p>
-      <p><strong>방문시간</strong> : ${escapeHtml(visitTime)}</p>
+      <p><strong>방문일</strong> : ${escapeHtml(visitDate || "-")}</p>
+      <p><strong>방문시간</strong> : ${escapeHtml(visitTime || "-")}</p>
       <p><strong>문의사항</strong> : ${escapeHtml(message || "-")}</p>
     `;
 
     const result = await resend.emails.send({
       from: "모델하우스 예약 <onboarding@resend.dev>",
       to: process.env.ADMIN_EMAIL || "yokhwa1250@naver.com",
-      subject: `[${projectName} 방문예약] ${name} / ${visitDate} ${visitTime}`,
+      subject: `[${projectName} 방문예약] ${name} / ${schedule || timing.label}`,
       html,
     });
 

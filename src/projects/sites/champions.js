@@ -316,6 +316,7 @@ const champions = {
   ],
 
   reservation: {
+    surveyName: "챔피언스시티", // 설문 질문에 들어가는 이름. Meta 광고 양식과 같게 씁니다.
     // 견본주택 운영시간이 확인되면 hours를 추가합니다.
     messagePlaceholder: "관심 타입(84㎡ / 103㎡ / 112㎡ / 128㎡)이나 궁금하신 점을 적어주세요.",
   },

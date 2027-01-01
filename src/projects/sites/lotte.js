@@ -293,6 +293,7 @@ const site = {
   ],
 
   reservation: {
+    surveyName: "롯데캐슬", // 설문 질문에 들어가는 이름. Meta 광고 양식과 같게 씁니다.
     messagePlaceholder: "관심 블록(1BL·2-1BL·2-2BL)과 타입, 궁금하신 점을 적어주세요.",
   },
 

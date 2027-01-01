@@ -11,7 +11,7 @@ const REQUIRED = {
     "contact.phone", "contact.phoneHref", "contact.kakaoHref", "contact.manager",
     "header.logoText", "hero.headlineAccent", "hero.headlineSub", "hero.ribbons",
     "hero.buttonText", "hero.imagePath",
-    "sections", "reservation.messagePlaceholder", "footer.copyright", "footer.notices",
+    "sections", "reservation.surveyName", "reservation.messagePlaceholder", "footer.copyright", "footer.notices",
   ],
   closed: ["name"],
 };

@@ -342,6 +342,7 @@ const site = {
   ],
 
   reservation: {
+    surveyName: "제일풍경채", // 설문 질문에 들어가는 이름. Meta 광고 양식과 같게 씁니다.
     messagePlaceholder: "관심 타입(84㎡ / 115㎡ / 129㎡)이나 궁금하신 점을 적어주세요.",
   },
 

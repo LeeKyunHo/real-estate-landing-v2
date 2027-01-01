@@ -98,6 +98,7 @@ const site = {
 
   // popup: { title: "", keyword: "", reward: "" }, // 이벤트가 있을 때만
   reservation: {
+    surveyName: "현장 짧은 이름", // 설문 질문에 들어가는 이름. Meta 광고 양식과 같게 씁니다.
     // hours: "매일 10:00 ~ 18:00",
     messagePlaceholder: "관심 타입이나 궁금하신 점을 적어주세요.",
   },
